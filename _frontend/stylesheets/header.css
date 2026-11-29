@@ -1,28 +1,55 @@
-.header__nav {
-  @apply mx-auto flex max-w-6xl items-center justify-between p-6 lg:px-8 relative;
+.site-header {
+  @apply flex items-center gap-4 pt-10 sm:pt-16;
 }
 
-.nav__site_name {
-  @apply text-2xl font-bold;
+.site-header__photo {
+  @apply size-16 shrink-0 rounded-full object-cover;
 }
 
-.nav__container {
-  @apply flex flex-auto justify-end lg:gap-x-8;
+.site-header__name {
+  @apply text-xl leading-snug font-semibold text-ink no-underline;
 }
 
-.nav__link {
-  /* @apply text-lg font-semibold text-gray-900 hover:text-ruby-500 transition; */
-  @apply text-lg font-semibold text-gray-900 hover:text-ruby-500;
+.site-header__nav {
+  @apply flex flex-wrap gap-x-4 font-inter text-[15px] text-muted;
 }
 
-.nav__link-current {
-  @apply border-b-2 border-ruby-500;
+.site-header__link {
+  @apply inline-flex min-h-11 items-center gap-1.5 text-muted no-underline hover:text-ink hover:underline;
 }
 
-.nav__menu {
-  @apply hidden lg:flex gap-x-8 items-center;
+.site-header__link[aria-current="page"] {
+  @apply text-ink underline decoration-accent decoration-2;
 }
 
-.nav__burger {
-  @apply p-2.5 rounded-full hover:bg-ruby-600 text-gray-600 hover:text-white transition;
+.site-header__link-highlight {
+  @apply font-medium text-ink;
+}
+
+.site-header__link-highlight::before {
+  @apply content-[''] size-[7px] rounded-full bg-accent;
+}
+
+.site-footer {
+  @apply mt-20 border-t border-rule pt-6 pb-16;
+}
+
+.site-footer__signature {
+  @apply mb-3 text-[22px] italic;
+}
+
+.site-footer__nav {
+  @apply flex flex-wrap gap-x-[18px] font-inter text-[15px] text-muted;
+}
+
+.site-footer__nav a {
+  @apply inline-flex min-h-11 items-center text-muted no-underline hover:text-ink hover:underline;
+}
+
+.site-footer__badge {
+  @apply mt-4;
+}
+
+.site-footer__badge a {
+  @apply inline-block no-underline;
 }

@@ -33,6 +33,17 @@
   --color-ruby-900: #8d1e0f;
   --color-ruby-950: #4d0b02;
 
+  /* Letter palette: warm paper, dark ink, one muted red accent */
+  --color-paper: #fbfaf7;
+  --color-ink: #1f1d1a;
+  --color-ink-soft: #45413b;
+  --color-muted: #6b6660;
+  --color-faint: #736d66;
+  --color-rule: #e4e0d8;
+  --color-note: #f2efe8;
+  --color-accent: #b4231a;
+
   --font-ubuntu-mono: 'Ubuntu Mono', monospace;
   --font-inter: 'Inter', sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
 }

@@ -34,16 +34,17 @@ youtube: "@RubyAndBeyond"
 
 # Navigation
 navigation:
-  - text: Public Speeches
+  - text: Tabletist
+    url: /tabletist/
+    highlight: true
+  - text: Writing
+    url: /archive
+  - text: Talks
     url: /public-speeches
-  # - text: What to Learn
-  #   url: /what-to-learn
   - text: About
     url: /about
-  - text: Archive
-    url: /archive
-  - text: Contact Me
-    url: /contact-me
+  - text: RSS
+    url: /feed.xml
 
 include:
   - robots.txt
@@ -64,16 +65,11 @@ exclude:
 # Required Plugins
 plugins:
   - jekyll/vite
-  - jekyll-paginate
   - jekyll-seo-tag
   - jekyll-sitemap
   - jekyll-og-image
   - jekyll-target-blank
   - jekyll-toc
-
-# Pagination
-paginate: 5
-paginate_path: /page-:num/
 
 # Permalinks
 permalink: /blog/:title

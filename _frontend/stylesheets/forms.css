@@ -1,23 +1,19 @@
 .form__group {
-  @apply block flex flex-col-reverse w-full;
+  @apply flex w-full flex-col-reverse;
 }
 
 .form__label {
-  @apply font-bold;
+  @apply font-inter text-[15px] font-medium;
 }
 
 .form__input[required=required] + .form__label {
   @apply after:content-['*'];
 }
 
-/* .form__group:has(.form__input[required=required]) .form__label {
-  @apply after:content-['*'];
-} */
-
 .form__label::after {
-  @apply pl-1 text-ruby-700;
+  @apply pl-1 text-accent;
 }
 
 .form__input {
-  @apply mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-ruby-300 focus:ring focus:ring-ruby-200 focus:ring-black/50;
+  @apply mt-1 block w-full rounded-md border-rule bg-white font-serif text-lg shadow-none focus:border-ink focus:ring-1 focus:ring-ink;
 }

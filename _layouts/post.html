@@ -7,20 +7,20 @@ layout: default
   itemscope
   itemtype="https://schema.org/Article"
 >
-  <header class="article__header">
-    <div class="meta"></div>
-    <time
-      itemprop="datePublished"
-      content="{{ page.date | date: '%Y-%m-%d' }}"
-      datetime="{{ page.date | date: '%Y-%m-%d' }}"
-    >
-      {{ page.date | date: "%B %-d, %Y" }}
-    </time>
+  <header class="article__header not-prose">
+    <div class="meta">
+      <time
+        itemprop="datePublished"
+        content="{{ page.date | date: '%Y-%m-%d' }}"
+        datetime="{{ page.date | date: '%Y-%m-%d' }}"
+        >{{ page.date | date: "%B %-d, %Y" }}</time
+      >
+    </div>
     <h1 class="article__title" itemprop="headline">{{ page.title }}</h1>
   </header>
 
   {% if page.featured_image %}
-  <div class="my-16 flex items-center justify-center">
+  <div class="my-12 flex items-center justify-center">
     <img
       class="not-prose max-h-48"
       src="{{ page.featured_image | prepend: site.baseurl }}"
@@ -30,7 +30,7 @@ layout: default
   {% elsif page.youtube_embed %}
   <div>
     <iframe
-      class="aspect-[16/9] w-full"
+      class="aspect-[16/9] w-full rounded-md"
       loading="lazy"
       src="{{ page.youtube_embed }}"
       title="YouTube video player"
@@ -49,7 +49,7 @@ layout: default
   <section class="article__content">{{content}}</section>
   {% endif %}
 
-  <section class="article__footer">
+  <section class="article__footer not-prose">
     {% include page/tags.html %} {% include page/share.html %} {% include
     page/read_more.html %}
   </section>
