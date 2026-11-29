@@ -1,12 +1,13 @@
+/* One frame width on every page, so the header and footer never move. */
 .wrapper {
-  @apply mx-auto w-full max-w-2xl px-4 sm:px-6;
-}
-
-/* Articles get a wider column so prose and code blocks have room. */
-.wrapper-wide {
-  @apply max-w-4xl;
+  @apply mx-auto w-full max-w-4xl px-4 sm:px-6;
 }
 
 .page-main {
   @apply pt-12 sm:pt-16;
+}
+
+/* Everything except articles reads in a narrower column, left-aligned with the header. */
+.page-main-narrow {
+  @apply max-w-2xl;
 }

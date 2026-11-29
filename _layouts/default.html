@@ -21,10 +21,14 @@
   </head>
 
   <body>
-    <div class="wrapper{% if page.layout == 'post' %} wrapper-wide{% endif %}">
+    <div class="wrapper">
       {% include header.html %}
 
-      <main class="page-main">{{ content }}</main>
+      <main
+        class="page-main{% unless page.layout == 'post' %} page-main-narrow{% endunless %}"
+      >
+        {{ content }}
+      </main>
 
       {% include footer.html %}
     </div>
