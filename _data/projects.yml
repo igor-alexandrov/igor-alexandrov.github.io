@@ -1,0 +1,20 @@
+# Shown in "Things I've made" on the home page, in this order.
+- name: Tabletist
+  url: /tabletist/
+  meta: Rust · ★ 213
+  description: A native database client. Read-only on production by default, every edit in one transaction.
+
+- name: Metka
+  url: https://github.com/metka-ruby/metka
+  meta: Ruby · ★ 77
+  description: Tagging for Rails with no join tables.
+
+- name: essie3
+  url: https://github.com/igor-alexandrov/essie3
+  meta: Go · ★ 35
+  description: A tiny S3-compatible server for development and tests.
+
+- name: Wiselinks
+  url: https://github.com/igor-alexandrov/wiselinks
+  meta: 2012 · ★ 717
+  description: Faster page loads for Rails, before Turbolinks was a thing.

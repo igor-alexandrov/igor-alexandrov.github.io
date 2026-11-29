@@ -114,7 +114,7 @@ psql -d safari_development \
 
 After about 30 minutes, the database has been restored. With [Docker Desktop](https://www.docker.com/products/docker-desktop/), I can see the volume with its size.
 
-{% include image-caption.html imageurl="/assets/images/posts/2024-10-27/docker-volumes-listing.png" title="Docker Volumes Listing" caption="Docker Volumes Listing" width="600px" %}
+{% include image-caption.html imageurl="/assets/images/posts/2024-10-28/docker-volumes-listing.png" title="Docker Volumes Listing" caption="Docker Volumes Listing" width="600px" %}
 
 The setup we have now is pretty standard. Our database is running in the container and the data is stored on the host machine. Such a setup allows us to do local development. Unfortunately, from the time perspective, it is not anyhow different the restoring the database dump directly on the host machine.
 

@@ -5,27 +5,117 @@ twitter:
   card: summary
 ---
 
-<div class="container mx-auto">
-  {% if page.url == "/" %} {% for post in site.posts %} {% if post.featured ==
-  true %}
-  <section>
-    <h2
-      class="border-ruby-600 border-b-2 pb-4 text-center text-2xl text-gray-600 uppercase lg:text-4xl"
-    >
-      Featured Article
-    </h2>
-    {% include featuredbox.html %}
-  </section>
-  {% endif %} {% endfor %} {% endif %}
+{% comment %} Posts marked `hidden: true` stay off the home page unless they are
+featured. {% endcomment %} {% assign posts = site.posts | where_exp: "post",
+"post.hidden != true or post.featured == true" %} {% assign talks =
+site.data["public-speeches"] | sort: "date" | reverse %} {% assign latest_post =
+posts | first %} {% assign latest_talk = talks | first %}
 
-  <section class="space-y-10 lg:space-y-14">
-    {% if page.url == "/" %}
-    <h2
-      class="border-ruby-600 border-b-2 pb-4 text-center text-2xl text-gray-600 uppercase lg:text-4xl"
-    >
-      Latest Articles
-    </h2>
-    {% endif %} {% for post in paginator.posts %} {% include postbox.html %} {%
-    endfor %} {% include pagination.html %}
-  </section>
+<h1 class="home__title">
+  Hi, I’m Igor. I’ve been writing Ruby <em>since 2008</em>.
+</h1>
+
+<div class="home__intro">
+  <p>
+    I’m the co-founder and CTO of
+    <a href="https://jetrockets.com">JetRockets</a>, where we build Rails
+    applications for other people. I’m a Docker Captain, and in 2026 I was named
+    <a href="{{ '/blog/docker-captain-of-the-year' | relative_url }}"
+      >Docker Captain of the Year</a
+    >.
+  </p>
+  <p>
+    Lately I’ve been writing Rust too.
+    <a href="{{ '/tabletist/' | relative_url }}">Tabletist</a> is my native
+    database client for PostgreSQL, MySQL, SQLite and BigQuery.
+  </p>
+  <p>
+    I write here at <em>{{ site.title }}</em>, speak at conferences and meetups,
+    and contribute to Kamal.
+    <a href="{{ '/contact-me' | relative_url }}">Say hello.</a>
+  </p>
 </div>
+
+<section class="home__now" aria-labelledby="now">
+  <h2 id="now">Now · {{ site.time | date: "%B %Y" }}</h2>
+  <ul>
+    <li>
+      Latest article:
+      <a href="{{ latest_post.url | relative_url }}">{{ latest_post.title }}</a
+      >.
+    </li>
+    <li>
+      Latest talk:
+      <a
+        href="{{ latest_talk.url | default: '/public-speeches' | relative_url }}"
+        >{{ latest_talk.name }}</a
+      >, {{ latest_talk.event_name }}.
+    </li>
+    <li>Still sending pull requests to Kamal. 19 merged so far.</li>
+  </ul>
+</section>
+
+<section id="writing" class="home__section" aria-labelledby="writing-h">
+  <h2 id="writing-h">Writing</h2>
+  <p class="home__lede">
+    {{ posts.size }} articles on Ruby, Rails, Kamal and Docker.
+  </p>
+
+  {% assign years = posts | group_by_exp: "post", "post.date | date: '%Y'" %} {%
+  for year in years %}
+  <div>
+    <h3 class="home__year">{{ year.name }}</h3>
+    {% for post in year.items %}
+    <div class="home__post">
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}"
+        >{{ post.date | date: "%b %-d" }}</time
+      >
+      <span>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        {%- if post.featured %}<span class="home__featured">Featured</span>{%
+        endif %}
+      </span>
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</section>
+
+<section id="talks" class="home__section" aria-labelledby="talks-h">
+  <h2 id="talks-h">Talks</h2>
+  <p class="home__lede">
+    {{ talks.size }} talks, podcasts and interviews since {{ talks.last.date |
+    date: "%Y" }}. The recent ones:
+  </p>
+  <ul class="home__talks">
+    {%- for talk in talks limit: 5 -%} {%- if talk.url -%} {%- assign talk_url =
+    talk.url | relative_url -%} {%- elsif talk.youtube_embed -%} {%- assign
+    video_id = talk.youtube_embed | split: "/embed/" | last | split: "?" | first
+    -%} {%- capture talk_url %}https://www.youtube.com/watch?v={{ video_id }}{%
+    endcapture -%} {%- else -%} {%- assign talk_url = '/public-speeches' |
+    relative_url -%} {%- endif %}
+    <li><a href="{{ talk_url }}">{{ talk.name }}</a>, {{ talk.event_name }}</li>
+    {% endfor %}
+  </ul>
+  <p class="home__more">
+    <a href="{{ '/public-speeches' | relative_url }}">All of them →</a>
+  </p>
+</section>
+
+<section id="made" class="home__section" aria-labelledby="made-h">
+  <h2 id="made-h">Things I’ve made</h2>
+  <dl class="home__projects">
+    {% for project in site.data.projects %}
+    <dt>
+      <a href="{{ project.url | relative_url }}">{{ project.name }}</a>
+      <span>{{ project.meta }}</span>
+    </dt>
+    <dd>{{ project.description }}</dd>
+    {% endfor %}
+  </dl>
+  <p class="home__upstream">
+    I also contribute to <a href="https://github.com/basecamp/kamal">Kamal</a>,
+    <a href="https://github.com/docker/docs">Docker docs</a> and
+    <a href="https://github.com/rails/rails">Rails</a>.
+  </p>
+</section>

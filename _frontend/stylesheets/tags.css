@@ -1,11 +1,7 @@
 .tags {
-  @apply flex space-x-4 flex-wrap;
-}
-
-.tags-article {
-  @apply justify-center md:justify-start;
+  @apply flex flex-wrap gap-x-4 gap-y-1 font-inter text-[15px];
 }
 
 .tags__item {
-  @apply before:content-['#'] lowercase text-nowrap;
+  @apply text-muted no-underline before:content-['#'] lowercase text-nowrap hover:text-ink hover:underline;
 }

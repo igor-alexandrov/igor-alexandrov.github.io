@@ -1,3 +1,24 @@
+- date: 2026-04-09
+  name: Overreacting – from React to Hotwire
+  event_name: Tropical on Rails 2026
+  location: São Paulo, Brazil
+  url: https://www.rubyevents.org/talks/overreacting-from-react-to-hotwire-tropical-on-rails-2026
+  youtube_embed: https://www.youtube-nocookie.com/embed/VxLOc-4wkO0
+
+- date: 2025-09-13
+  name: Overreacting – from React to Hotwire
+  event_name: XO Ruby Atlanta 2025
+  location: Atlanta, USA
+  url: https://www.rubyevents.org/talks/overreacting-from-react-to-hotwire
+  youtube_embed: https://www.youtube-nocookie.com/embed/DuZP9sBAeIo
+
+- date: 2025-04-04
+  name: Kamal 2 – Get out of the cloud
+  event_name: Tropical on Rails 2025
+  location: São Paulo, Brazil
+  url: /blog/kamal-2-get-out-of-the-cloud
+  youtube_embed: https://www.youtube-nocookie.com/embed/raUfWvlZLRQ
+
 - date: 2025-01-03
   name: Kamal 2 – Docker Orchestration Tool
   event_name: NYC Ruby Meetup

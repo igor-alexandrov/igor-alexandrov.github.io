@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="h-full overflow-hidden">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -20,34 +20,16 @@
     {%vite_stylesheet_tag application %}
   </head>
 
-  {% capture layout %} {% if page.layout %} layout-{{ page.layout }} {% endif %}
-  {% endcapture %}
+  <body>
+    <div class="wrapper">
+      {% include header.html %}
 
-  <body
-    data-controller="slide-over"
-    class="-center font-inter pointer-events-auto flex h-full flex-col overflow-auto bg-white"
-  >
-    <div class="page">
-      {% if page.url == "/" %}
-      <div class="relative border-b border-gray-200 pb-10">
-        <div
-          class="absolute top-0 right-0 bottom-0 left-0 bg-cover bg-center opacity-15"
-          style="background-image: url({{ site.baseurl }}/assets/images/bc_3.webp)"
-        ></div>
-        {% include header.html %} {% if site.author %}
-        <section class="relative">
-          <div class="wrapper">{% include author.html %}</div>
-        </section>
-        {% endif %}
-      </div>
-      {% else %} {% include header.html %} {% endif %}
-
-      <div class="wrapper">{{ content }}</div>
+      <main class="page-main">{{ content }}</main>
 
       {% include footer.html %}
     </div>
 
     {% if jekyll.environment == "production" %} {% include analytics.html %} {%
-    endif %} {% include sidebar.html %}
+    endif %}
   </body>
 </html>

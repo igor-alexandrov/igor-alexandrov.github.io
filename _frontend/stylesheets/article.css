@@ -1,48 +1,58 @@
 .article {
-  @apply mx-auto bg-white;
-  @apply my-10 lg:my-12;
-  @apply prose lg:prose-xl max-w-6xl w-full;
-  @apply prose-code:before:hidden prose-code:after:hidden prose-code:bg-amber-50 prose-code:p-1 prose-code:rounded-md prose-code:font-ubuntu-mono;
-  @apply prose-pre:rounded-lg prose-pre:bg-white prose-pre:border prose-pre:border-gray-500;
+  @apply w-full;
+  @apply prose prose-lg sm:prose-xl max-w-none;
+  @apply prose-headings:font-semibold prose-headings:tracking-tight;
+  @apply prose-code:before:hidden prose-code:after:hidden prose-code:bg-note prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-code:font-ubuntu-mono prose-code:font-normal;
+  @apply prose-pre:rounded-md prose-pre:bg-white prose-pre:border prose-pre:border-rule;
   @apply prose-h1:mb-0;
-  @apply prose-figure:px-10 prose-figure:pt-4 prose-figure:pb-8 prose-figure:bg-amber-50;
-  @apply prose-figcaption:text-black prose-figcaption:font-bold;
+  @apply prose-figure:px-6 prose-figure:pt-4 prose-figure:pb-6 prose-figure:bg-note prose-figure:rounded-md;
+  @apply prose-figcaption:text-ink prose-figcaption:font-semibold;
 }
 
 .article__header {
-  @apply mb-10 lg:mb-12;
+  @apply mb-10;
 }
 
 .article__title {
-  @apply mt-5;
-  @apply leading-tight;
+  @apply mt-2 text-4xl leading-tight font-normal tracking-tight sm:text-5xl;
 }
 
-.article__title::after {
-  @apply content-[''];
-  @apply block w-32 h-1 bg-ruby-600 mt-2;
-}
-
-.article__toc {
-  /* @apply my-14 lg:my-16; */
+.article__image {
+  @apply mt-8 max-h-72 rounded-md;
 }
 
 .article__container {
-  @apply flex flex-col flex-col-reverse;
+  @apply flex flex-col-reverse;
 }
 
 .article__footer {
-  @apply grid grid-cols-1 lg:grid-cols-2 mt-10 gap-6 lg:gap-20;
+  @apply mt-14 grid grid-cols-1 gap-8 border-t border-rule pt-8;
 }
 
 .article__share {
-  @apply flex justify-center md:justify-end space-x-4;
+  @apply flex flex-wrap gap-x-4 font-inter text-[15px] text-muted;
 }
 
-.article__read_more {
-  @apply lg:col-span-2;
+.article__share a {
+  @apply text-muted hover:text-ink;
 }
 
-.article__comments {
-  @apply lg:col-span-2;
+.archive__tag {
+  @apply mt-12 mb-2 flex items-baseline gap-2 text-2xl font-semibold;
+}
+
+.archive__tag a {
+  @apply font-inter text-lg font-normal text-faint no-underline;
+}
+
+.archive__list {
+  @apply text-lg leading-normal;
+}
+
+.archive__list li {
+  @apply py-1.5;
+}
+
+.archive__list time {
+  @apply font-inter text-sm text-faint;
 }

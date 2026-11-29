@@ -1,20 +1,24 @@
 <div class="public_speech">
-  <header class="public_speech__header">
+  <header class="public_speech__header not-prose">
     <div class="meta">
       {% if public-speech.event_name %}
       <span>{{ public-speech.event_name }}</span>
       {% endif %}
 
-      <time datetime="{{ public-speech.date | date: '%Y-%m-%d' }}">
-        {{ public-speech.date | date: "%B %-d, %Y" }}
-      </time>
+      <time datetime="{{ public-speech.date | date: '%Y-%m-%d' }}"
+        >{{ public-speech.date | date: "%B %-d, %Y" }}</time
+      >
 
       {% if public-speech.location %}
       <span>{{ public-speech.location }}</span>
       {% endif %}
     </div>
 
-    <h3 class="public_speech__title">{{ public-speech.name }}</h3>
+    <h3 class="public_speech__title">
+      {% if public-speech.url %}<a href="{{ public-speech.url | relative_url }}"
+        >{{ public-speech.name }}</a
+      >{% else %}{{ public-speech.name }}{% endif %}
+    </h3>
   </header>
 
   <div class="public_speech__content">

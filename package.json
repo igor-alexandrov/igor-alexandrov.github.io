@@ -17,7 +17,6 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.0.13",
-    "lucide": "^0.365.0",
     "stimulus": "^3.2.2",
     "stimulus-reveal-controller": "^4.1.0",
     "stimulus-scroll-progress": "^4.2.0",

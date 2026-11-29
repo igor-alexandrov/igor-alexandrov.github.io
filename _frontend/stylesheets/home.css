@@ -1,0 +1,79 @@
+.home__title {
+  @apply mt-0 mb-6 text-4xl leading-tight font-normal tracking-tight sm:text-5xl;
+}
+
+.home__intro p {
+  @apply mb-5 last:mb-0;
+}
+
+.home__now {
+  @apply mt-14 rounded-md bg-note px-6 py-5;
+}
+
+.home__now h2 {
+  @apply mb-2 font-inter text-[13px] font-medium tracking-[0.08em] text-accent uppercase;
+}
+
+.home__now ul {
+  @apply list-disc pl-5 text-lg;
+}
+
+.home__section {
+  @apply mt-16;
+}
+
+.home__section > h2 {
+  @apply mb-1 text-2xl font-semibold;
+}
+
+.home__lede {
+  @apply mb-4 text-[17px] text-muted;
+}
+
+.home__year {
+  @apply mt-5 border-b border-rule pb-1 font-inter text-sm font-medium text-muted;
+}
+
+.home__post {
+  @apply grid grid-cols-1 gap-x-4 py-1.5 text-lg leading-snug sm:grid-cols-[64px_minmax(0,1fr)];
+}
+
+.home__post time {
+  @apply pt-[3px] font-inter text-sm text-faint;
+}
+
+.home__featured {
+  @apply ml-2 font-inter text-xs font-medium tracking-[0.06em] text-accent uppercase;
+}
+
+.home__talks {
+  @apply list-disc pl-5 text-lg leading-normal;
+}
+
+.home__talks li {
+  @apply mb-2;
+}
+
+.home__more {
+  @apply mt-2 text-lg;
+}
+
+.home__projects {
+  @apply text-lg leading-normal;
+}
+
+.home__projects dt {
+  @apply font-semibold;
+}
+
+.home__projects dt span {
+  @apply font-inter text-sm font-normal text-faint;
+}
+
+.home__projects dd {
+  @apply mb-4 text-ink-soft;
+}
+
+.home__upstream {
+  @apply text-lg text-ink-soft;
+}
