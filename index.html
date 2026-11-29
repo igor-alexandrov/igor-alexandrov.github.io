@@ -5,9 +5,11 @@ twitter:
   card: summary
 ---
 
-{% assign talks = site.data["public-speeches"] | sort: "date" | reverse %} {%
-assign latest_post = site.posts | first %} {% assign latest_talk = talks | first
-%}
+{% comment %} Posts marked `hidden: true` stay off the home page unless they are
+featured. {% endcomment %} {% assign posts = site.posts | where_exp: "post",
+"post.hidden != true or post.featured == true" %} {% assign talks =
+site.data["public-speeches"] | sort: "date" | reverse %} {% assign latest_post =
+posts | first %} {% assign latest_talk = talks | first %}
 
 <h1 class="home__title">
   Hi, I’m Igor. I’ve been writing Ruby <em>since 2008</em>.
@@ -56,11 +58,11 @@ assign latest_post = site.posts | first %} {% assign latest_talk = talks | first
 <section id="writing" class="home__section" aria-labelledby="writing-h">
   <h2 id="writing-h">Writing</h2>
   <p class="home__lede">
-    {{ site.posts.size }} articles on Ruby, Rails, Kamal and Docker.
+    {{ posts.size }} articles on Ruby, Rails, Kamal and Docker.
   </p>
 
-  {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'"
-  %} {% for year in years %}
+  {% assign years = posts | group_by_exp: "post", "post.date | date: '%Y'" %} {%
+  for year in years %}
   <div>
     <h3 class="home__year">{{ year.name }}</h3>
     {% for post in year.items %}

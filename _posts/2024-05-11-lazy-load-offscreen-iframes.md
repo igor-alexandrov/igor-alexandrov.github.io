@@ -17,7 +17,7 @@ For me performance of web apps really matters. I already showed [tools and techn
 
 The implementation of lazy-loading for `<iframe>` elements involves delaying the loading of iframes that are not currently visible on the screen until the user scrolls in their vicinity. This strategy conserves data, enhances the loading speed of other page components, and diminishes memory usage.
 
-I prepared two demo pages to show you how it works. They both load the same YouTube video, but [the first one](/demos/iframe-loading-lazy) uses the `<iframe loading="lazy">` attribute and [the second one](/demos/iframe-loading-eager) doesn't.
+I prepared two demo pages to show you how it works. They both load the same YouTube video, but [the first one](/demos/iframe-loading-lazy) uses the `<iframe loading="lazy">` attribute and [the second one](/demos/iframe-loading-eagerly) doesn't.
 
 I faced the problem with iframe embeds when was working on the (public speeches page)[/public-speeches]. This page has a bunch of different embeds: YouTube, Slideshare, Transistor and others. The initial result that I got was not satisfying. The Lighthouse audit showed that the page was not optimized.
 

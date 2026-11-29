@@ -14,6 +14,8 @@ author:
   name: "Igor Aleksandrov"
   image: "igor.jpeg"
   webp: "igor.webp"
+  avatar: "igor-avatar.jpeg"
+  avatar_webp: "igor-avatar.webp"
   greetings: "Ruby & Beyond"
   description: "Hello, 👋. My name is Igor Aleksandrov.<br/>I am CTO of JetRockets, Docker Captain and a software engineer with more than 15 years of experience."
   bio: "I am a Ruby/Rails engineer, Open Source contributor, JetRockets CTO, and Docker Captain. I have been working with Ruby since 2008 and with Rails since 2009, and my overall commercial experience in programming is 20 years. I started working with Rails when it was at version 2.2 and never stopped since then."

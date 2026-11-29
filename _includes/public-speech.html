@@ -5,9 +5,9 @@
       <span>{{ public-speech.event_name }}</span>
       {% endif %}
 
-      <time datetime="{{ public-speech.date | date: '%Y-%m-%d' }}">
-        {{ public-speech.date | date: "%B %-d, %Y" }}
-      </time>
+      <time datetime="{{ public-speech.date | date: '%Y-%m-%d' }}"
+        >{{ public-speech.date | date: "%B %-d, %Y" }}</time
+      >
 
       {% if public-speech.location %}
       <span>{{ public-speech.location }}</span>
