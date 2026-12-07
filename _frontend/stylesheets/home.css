@@ -8,6 +8,11 @@
     gap: 1.5rem;
     padding: 3.5rem 0 3rem;
   }
+
+  @media (max-width: 24em) {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 1rem;
+  }
 }
 
 .intro__portrait {
@@ -36,6 +41,11 @@
 
   @media (max-width: 42em) {
     font-size: clamp(2rem, 9.5vw, 3rem);
+  }
+
+  /* Below ~380px "Aleksandrov" no longer fits beside the portrait at 2rem. */
+  @media (max-width: 24em) {
+    font-size: 8.5vw;
   }
 }
 
@@ -104,6 +114,10 @@ a.card {
 
   @media (max-width: 42em) {
     aspect-ratio: 1;
+  }
+
+  @media (max-width: 24em) {
+    aspect-ratio: 4 / 5;
   }
 }
 

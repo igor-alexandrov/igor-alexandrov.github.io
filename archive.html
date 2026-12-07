@@ -54,12 +54,13 @@ sorted_tags = site_tags | split:',' | sort %}
       hue.html of=post %}{%- endcapture %}
       <li>
         <a
-          class="vt-title"
           href="{{ post.url | relative_url }}"
           rel="bookmark"
           data-to
-          style="--to: {{ post_hue }}; --vt: post-{{ post.slug | slugify }}"
-          >{{ post.title }}</a
+          style="--to: {{ post_hue }}"
+          ><span class="vt-title" style="--vt: post-{{ post.slug | slugify }}"
+            >{{ post.title }}</span
+          ></a
         >
         <span class="list__meta"
           ><time datetime="{{ post.date | date: '%Y-%m-%d' }}"

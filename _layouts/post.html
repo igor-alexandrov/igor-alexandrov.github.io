@@ -7,7 +7,7 @@ layout: default
   <div class="page">
     {% include header.html %}
 
-    <header class="row post-head">
+    <div class="row post-head" id="main">
       <div class="row__label post-head__meta">
         <time
           itemprop="datePublished"
@@ -44,50 +44,53 @@ layout: default
         <p class="post-head__lede">{{ page.description }}</p>
         {% endif %}
       </div>
-    </header>
+    </div>
   </div>
 </div>
 
-<article
-  class="page line-numbers"
-  itemscope
-  itemtype="https://schema.org/Article"
->
-  <div class="row post-body">
-    <aside class="row__label">
+<main>
+  <article
+    class="page line-numbers"
+    itemscope
+    itemtype="https://schema.org/Article"
+  >
+    <div class="row post-body">
       {% if page.toc %}
-      <nav class="toc" aria-label="On this page">
-        <p class="toc__title">On this page</p>
-        {% toc %}
-      </nav>
+      <aside class="row__label">
+        <nav class="toc" aria-label="On this page">
+          <p class="toc__title">On this page</p>
+          {% toc %}
+        </nav>
+      </aside>
+      {% else %}
+      <div class="row__label"></div>
       {% endif %}
-    </aside>
 
-    <div class="post-body__main">
-      {% if page.featured_image %}
-      <div class="post-body__featured">
-        <img
-          src="{{ page.featured_image | prepend: site.baseurl }}"
-          alt="{% if page.featured_image_alt %}{{ page.featured_image_alt }}{% else %}{{ page.title }}{% endif %}"
-        />
+      <div class="post-body__main">
+        {% if page.featured_image %}
+        <div class="post-body__featured">
+          <img
+            src="{{ page.featured_image | prepend: site.baseurl }}"
+            alt="{% if page.featured_image_alt %}{{ page.featured_image_alt }}{% else %}{{ page.title }}{% endif %}"
+          />
+        </div>
+        {% elsif page.youtube_embed %}
+        <iframe
+          class="post-body__video"
+          loading="lazy"
+          src="{{ page.youtube_embed }}"
+          title="YouTube video player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+        {% endif %}
+
+        <div class="prose" itemprop="articleBody">{{ content }}</div>
+
+        <footer class="post-body__footer">{% include page/share.html %}</footer>
       </div>
-      {% elsif page.youtube_embed %}
-      <iframe
-        class="post-body__video"
-        loading="lazy"
-        src="{{ page.youtube_embed }}"
-        title="YouTube video player"
-        frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-      ></iframe>
-      {% endif %}
-
-      <div class="prose" itemprop="articleBody">{{ content }}</div>
-
-      <footer class="post-body__footer">{% include page/share.html %}</footer>
     </div>
-  </div>
 
-  {% include page/read_more.html %}
-</article>
+    {% include page/read_more.html %}
+  </article>
+</main>

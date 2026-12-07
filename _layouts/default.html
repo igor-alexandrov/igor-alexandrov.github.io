@@ -23,13 +23,13 @@
   </head>
 
   <body class="layout-{{ page.layout | default: 'default' }}">
-    {% unless page.layout == 'post' %}
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    {% if page.layout == 'post' %} {{ content }} {% else %}
     <div class="page">{% include header.html %}</div>
-    {% endunless %}
 
-    <main>{{ content }}</main>
-
-    {% include footer.html %} {% if jekyll.environment == "production" %} {%
-    include analytics.html %} {% endif %}
+    <main id="main">{{ content }}</main>
+    {% endif %} {% include footer.html %} {% if jekyll.environment ==
+    "production" %} {% include analytics.html %} {% endif %}
   </body>
 </html>

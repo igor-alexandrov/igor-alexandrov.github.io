@@ -25,7 +25,7 @@
   --quiet: oklch(48% 0.045 var(--hue));
   --text: oklch(27% 0.028 var(--hue));
   --ink: oklch(18% 0.025 var(--hue));
-  --accent: oklch(54% 0.16 var(--hue));
+  --accent: oklch(50% 0.16 var(--hue));
   --image-tint: oklch(58% 0.15 var(--hue));
   --code-bg: oklch(99.4% 0.006 var(--hue));
   background-color: var(--paper);
@@ -79,9 +79,8 @@ a[data-to] {
     box-shadow var(--hover),
     text-decoration-color var(--hover);
 
+  /* Its color is set in links.css, outside the layers. */
   &:is(:hover, :focus-visible) {
-    color: var(--to-ink);
-    text-decoration-color: var(--to-ink);
     background-color: var(--to-wash);
     box-shadow: 0 0 0 0.18em var(--to-wash);
     border-radius: 0.2em;

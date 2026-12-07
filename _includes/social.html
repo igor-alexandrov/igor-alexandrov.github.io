@@ -1,4 +1,7 @@
-<nav class="social" aria-label="Igor elsewhere">
+<nav
+  class="social"
+  aria-label="{{ include.label | default: 'Igor elsewhere' }}"
+>
   {%- if site.github %}
   <a
     rel="me"

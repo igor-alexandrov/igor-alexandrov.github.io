@@ -353,7 +353,7 @@ a.frame:is(:hover, :focus-visible) {
   border-radius: 999px;
   vertical-align: 0.12em;
   background-color: color-mix(in oklch, var(--accent) 16%, transparent);
-  color: var(--accent);
+  color: color-mix(in oklch, var(--accent) 70%, var(--ink));
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
@@ -510,6 +510,18 @@ a.lift {
   &:hover {
     color: var(--accent);
     text-decoration-color: var(--accent);
+  }
+}
+
+/* The next row's top border closes the group. */
+.row--topic .list > li:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 42em) {
+  .contrib__repo {
+    display: block;
+    margin-left: 0;
   }
 }
 

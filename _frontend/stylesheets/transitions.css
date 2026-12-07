@@ -5,16 +5,19 @@
  * pages: the portrait (home's big one shrinks into the name bar) and a
  * post's title, which grows from the link you clicked into the headline.
  *
- * A link's title is only named while it's hovered, focused or pressed, so
- * pages that list a post twice (Writing lists it under every tag) don't
- * hand the browser two elements with one name.
+ * A link's title is only named while the link has focus (a click focuses
+ * it too) or, when no link has focus, while it's hovered or pressed. So a
+ * page that lists a post twice (Writing lists it under every tag) never
+ * hands the browser two elements with one name, which cancels the
+ * transition. The name is on a span inside the link, so the link's hover
+ * wash stays behind instead of stretching over the masthead.
  */
 @view-transition {
   navigation: auto;
 }
 
-a:is(:hover, :focus-visible, :active) .vt-title,
-a.vt-title:is(:hover, :focus-visible, :active) {
+a:focus .vt-title,
+:root:not(:has(a:focus)) a:is(:hover, :active) .vt-title {
   view-transition-name: var(--vt);
 }
 
@@ -48,5 +51,15 @@ a.vt-title:is(:hover, :focus-visible, :active) {
 @media (prefers-reduced-motion: reduce) {
   @view-transition {
     navigation: none;
+  }
+
+  /* Hovers still change color, but nothing moves. */
+  a.lift:hover,
+  a.card .card__screen {
+    transform: none;
+  }
+
+  .portrait:hover::before {
+    transform: translate(5%, 4%);
   }
 }
