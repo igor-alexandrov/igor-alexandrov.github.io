@@ -1,37 +1,41 @@
-{% assign root = site.baseurl | append: '/' %}
-<header class="site-header">
-  <a href="{{ root }}" class="shrink-0" tabindex="-1" aria-hidden="true">
-    <picture>
-      <source
-        srcset="{{ site.baseurl }}/assets/images/{{ site.author.avatar_webp }}"
-        type="image/webp"
-      />
-      <img
-        class="site-header__photo"
-        src="{{ site.baseurl }}/assets/images/{{ site.author.avatar }}"
-        width="64"
-        height="64"
-        alt=""
-      />
-    </picture>
+{%- comment -%} The name bar, in the same spot on every page. On the home page
+the big portrait is the one that travels to the next page, so the small one
+isn't named for view transitions. {%- endcomment -%} {%- assign root =
+site.baseurl | append: '/' -%}
+<header class="site-top{% if page.url == '/' %} site-top--home{% endif %}">
+  <a href="{{ root }}" class="site-top__name">
+    <span class="frame site-top__portrait">
+      <picture>
+        <source
+          srcset="{{ site.baseurl }}/assets/images/{{ site.author.avatar_webp }}"
+          type="image/webp"
+        />
+        <img
+          src="{{ site.baseurl }}/assets/images/{{ site.author.avatar }}"
+          width="64"
+          height="64"
+          alt=""
+        />
+      </picture>
+    </span>
+    <span>{{ site.author.name }}</span>
   </a>
 
-  <div class="min-w-0">
-    <a href="{{ root }}" class="site-header__name">{{ site.author.name }}</a>
-
-    <nav class="site-header__nav" aria-label="Primary">
-      {%- for link in site.navigation -%} {%- assign current = false -%} {%-
-      assign page_path = page.url | remove: '.html' -%} {%- if page_path ==
-      link.url -%}{%- assign current = true -%}{%- endif -%} {%- if link.url ==
-      '/archive' and page.url contains '/blog/' -%}{%- assign current = true
-      -%}{%- endif %}
-      <a
-        href="{{ link.url | relative_url }}"
-        class="site-header__link{% if link.highlight %} site-header__link-highlight{% endif %}"
-        aria-current="{% if current %}page{% else %}false{% endif %}"
-        >{{ link.text }}</a
-      >
-      {%- endfor %}
-    </nav>
-  </div>
+  <nav class="site-top__nav" aria-label="Primary">
+    {%- for link in site.navigation -%} {%- assign current = false -%} {%-
+    assign page_path = page.url | remove: '.html' -%} {%- if page_path ==
+    link.url -%}{%- assign current = true -%}{%- endif -%} {%- if link.url ==
+    '/archive' and page.layout == 'post' -%}{%- assign current = true -%}{%-
+    endif -%} {%- capture hue -%}{% include hue.html tint=link.tint %}{%-
+    endcapture %}
+    <a
+      href="{{ link.url | relative_url }}"
+      class="site-top__link{% if link.highlight %} site-top__link--highlight{% endif %}"
+      style="--to: {{ hue }}"
+      data-to
+      aria-current="{% if current %}page{% else %}false{% endif %}"
+      >{{ link.text }}</a
+    >
+    {%- endfor %}
+  </nav>
 </header>

@@ -1,5 +1,8 @@
+/*
+ * Tailwind's palette, pointed at the page's tint (see tint.css), so
+ * utilities like bg-paper or text-muted follow whatever color the page is.
+ */
 @theme {
-  /* Disabled colors that are not used */
   --color-red-*: initial;
   --color-orange-*: initial;
   --color-yellow-*: initial;
@@ -20,30 +23,18 @@
   --color-neutral-*: initial;
   --color-stone-*: initial;
 
-  /* Add a custom Ruby palette */
-  --color-ruby-50: #fff2f0;
-  --color-ruby-100: #ffe2de;
-  --color-ruby-200: #ffcac3;
-  --color-ruby-300: #ffa599;
-  --color-ruby-400: #ff715e;
-  --color-ruby-500: #ff452c;
-  --color-ruby-600: #f6280c;
-  --color-ruby-700: #d51f06;
-  --color-ruby-800: #ab1d09;
-  --color-ruby-900: #8d1e0f;
-  --color-ruby-950: #4d0b02;
+  --font-ubuntu-mono: "Ubuntu Mono", ui-monospace, monospace;
+  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+}
 
-  /* Letter palette: warm paper, dark ink, one muted red accent */
-  --color-paper: #fbfaf7;
-  --color-ink: #1f1d1a;
-  --color-ink-soft: #45413b;
-  --color-muted: #6b6660;
-  --color-faint: #736d66;
-  --color-rule: #e4e0d8;
-  --color-note: #f2efe8;
-  --color-accent: #b4231a;
-
-  --font-ubuntu-mono: 'Ubuntu Mono', monospace;
-  --font-inter: 'Inter', sans-serif;
-  --font-serif: 'Source Serif 4', Georgia, serif;
+@theme inline {
+  --color-paper: var(--paper);
+  --color-note: var(--wash);
+  --color-rule: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--text);
+  --color-muted: var(--quiet);
+  --color-faint: var(--quiet);
+  --color-accent: var(--accent);
 }

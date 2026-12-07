@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap');
 
 @import "tailwindcss";
 
@@ -10,41 +10,20 @@
 
 @config "../../tailwind.config.js";
 
-@utility btn {
-  @apply inline-flex items-center justify-center min-h-11 rounded-md no-underline cursor-pointer;
-  @apply px-5 py-2.5;
-  @apply bg-ink hover:bg-accent text-paper hover:text-paper;
-  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;
-  @apply font-inter text-base font-medium text-center;
-}
-
 @layer base {
-  body {
-    @apply antialiased bg-paper text-ink font-serif;
-    @apply text-lg leading-relaxed sm:text-xl;
-  }
-
-  a {
-    @apply text-ink underline decoration-1 underline-offset-4;
-    @apply hover:decoration-2;
-  }
-
-  a:focus-visible {
-    @apply outline-2 outline-offset-2 outline-ink rounded-sm;
-  }
+  @import "../stylesheets/tint.css";
+  @import "../stylesheets/base.css";
 }
 
 @layer components {
-  @import "../stylesheets/page.css";
-  @import "../stylesheets/btn.css";
-  @import "../stylesheets/header.css";
+  @import "../stylesheets/layout.css";
   @import "../stylesheets/home.css";
-  @import "../stylesheets/meta.css";
-  @import "../stylesheets/article.css";
-  @import "../stylesheets/tags.css";
-  @import "../stylesheets/read_more.css";
-  @import "../stylesheets/forms.css";
-  @import "../stylesheets/public_speech.css";
-
+  @import "../stylesheets/post.css";
+  @import "../stylesheets/pages.css";
+  @import "../stylesheets/footer.css";
   @import "../stylesheets/prism.css";
 }
+
+/* Unlayered, so they win over the typography plugin's utilities. */
+@import "../stylesheets/prose.css";
+@import "../stylesheets/transitions.css";

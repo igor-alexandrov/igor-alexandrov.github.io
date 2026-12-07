@@ -1,63 +1,30 @@
 {% if page.previous.url or page.next.url %}
-<section class="article__read_more read_more">
-  <div class="read_more__list">
-    {% if page.previous.url %}
-    <div class="read_more__item">
-      <div class="read_more__meta">
-        <time datetime="{{ page.previous.date | date: '%Y-%m-%d' }}">
-          {{ page.previous.date | date: "%B %-d, %Y" }}
-        </time>
-      </div>
-
-      <a
-        class="read_more__link"
-        href="{{ page.previous.url | prepend: site.baseurl }}"
-        >{{ page.previous.title }}</a
+<section class="row" aria-labelledby="keep-reading">
+  <h2 class="row__label" id="keep-reading">Keep reading</h2>
+  <div class="read-more">
+    {% for i in (1..2) %} {% if forloop.first %}{% assign other = page.previous
+    %}{% assign label = "Before this" %}{% else %}{% assign other = page.next
+    %}{% assign label = "After this" %}{% endif %} {% if other.url %} {%-
+    capture hue -%}{% include hue.html of=other %}{%- endcapture %}
+    <a
+      class="lift read-more__item"
+      data-to
+      style="--to: {{ hue }}"
+      href="{{ other.url | relative_url }}"
+    >
+      <span class="read-more__meta"
+        >{{ label }} ·
+        <time datetime="{{ other.date | date: '%Y-%m-%d' }}"
+          >{{ other.date | date: "%b %-d, %Y" }}</time
+        ></span
       >
-
-      {% if page.previous.tags.size > 0 %}
-      <div class="tags">
-        {% for tag in page.previous.tags %}
-        <a
-          class="tags__item"
-          href="{{ site.baseurl }}/archive#{{ tag | cgi_escape }}"
-          rel="tag"
-        >
-          {{ tag }}
-        </a>
-        {% endfor %}
-      </div>
-      {% endif %}
-    </div>
-    {% endif %} {% if page.next.url %}
-    <div class="read_more__item">
-      <div class="read_more__meta">
-        <time datetime="{{ page.next.date | date: '%Y-%m-%d' }}">
-          {{ page.next.date | date: "%B %-d, %Y" }}
-        </time>
-      </div>
-
-      <a
-        class="read_more__link"
-        href="{{ page.next.url | prepend: site.baseurl }}"
-        >{{ page.next.title }}</a
+      <span
+        class="read-more__title vt-title"
+        style="--vt: post-{{ other.slug | slugify }}"
+        >{{ other.title }}</span
       >
-
-      {% if page.next.tags.size > 0 %}
-      <div class="tags">
-        {% for tag in page.next.tags %}
-        <a
-          class="tags__item"
-          href="{{ site.baseurl }}/archive#{{ tag | cgi_escape }}"
-          rel="tag"
-        >
-          {{ tag }}
-        </a>
-        {% endfor %}
-      </div>
-      {% endif %}
-    </div>
-    {% endif %}
+    </a>
+    {% endif %} {% endfor %}
   </div>
 </section>
 {% endif %}

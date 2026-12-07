@@ -1,36 +1,105 @@
-<footer class="site-footer">
-  {% if page.url == "/" %}
-  <p class="site-footer__signature">— Igor</p>
-  {% endif %}
+{%- comment -%} Every page ends in a deep band of its own color: who Igor is,
+and where to go next. Each way out washes in its destination's color on hover.
+{%- endcomment -%} {%- capture hue_writing -%}{% include hue.html tint="writing"
+%}{%- endcapture -%} {%- capture hue_talks -%}{% include hue.html tint="talks"
+%}{%- endcapture -%} {%- capture hue_tabletist -%}{% include hue.html
+tint="tabletist" %}{%- endcapture -%} {%- capture hue_about -%}{% include
+hue.html tint="about" %}{%- endcapture -%} {%- capture hue_contact -%}{% include
+hue.html tint="contact" %}{%- endcapture -%} {%- capture hue_opensource -%}{%
+include hue.html tint="opensource" %}{%- endcapture -%}
+<footer class="site-footer" data-tint data-tone="jewel">
+  <div class="site-footer__inner">
+    <div class="site-footer__intro">
+      <a
+        class="frame site-footer__portrait"
+        href="{{ '/about' | relative_url }}"
+        aria-label="About Igor"
+      >
+        <picture>
+          <source
+            srcset="{{ site.baseurl }}/assets/images/{{ site.author.webp }}"
+            type="image/webp"
+          />
+          <img
+            src="{{ site.baseurl }}/assets/images/{{ site.author.image }}"
+            alt=""
+            loading="lazy"
+          />
+        </picture>
+      </a>
+      <div>
+        <p class="site-footer__name">
+          <a href="{{ site.baseurl }}/">{{ site.author.name }}</a>
+        </p>
+        <p class="site-footer__bio">
+          Ruby engineer since 2008, co-founder and CTO of JetRockets, Docker
+          Captain, and the maker of Tabletist.
+        </p>
+        {% include social.html %}
+      </div>
+    </div>
 
-  <nav class="site-footer__nav" aria-label="Elsewhere">
-    {%- if site.github %}
-    <a href="https://github.com/{{ site.github }}">GitHub</a>
-    {%- endif %} {%- if site.youtube %}
-    <a href="https://www.youtube.com/{{ site.youtube }}">YouTube</a>
-    {%- endif %} {%- if site.twitter %}
-    <a href="https://x.com/{{ site.twitter.username }}">X</a>
-    {%- endif %} {%- if site.linkedin %}
-    <a href="https://www.linkedin.com/in/{{ site.linkedin }}">LinkedIn</a>
-    {%- endif %}
-    <a href="{{ '/contact-me' | relative_url }}">Contact</a>
-  </nav>
+    <nav class="site-footer__nav" aria-label="Explore">
+      <a
+        class="lift"
+        data-to
+        style="--to: {{ hue_writing }}"
+        href="{{ '/archive' | relative_url }}"
+        ><strong>Writing</strong><span>{{ site.posts.size }} articles</span></a
+      >
+      <a
+        class="lift"
+        data-to
+        style="--to: {{ hue_talks }}"
+        href="{{ '/public-speeches' | relative_url }}"
+        ><strong>Talks</strong><span>Conferences, meetups and podcasts</span></a
+      >
+      <a
+        class="lift"
+        data-to
+        style="--to: {{ hue_opensource }}"
+        href="{{ '/open-source' | relative_url }}"
+        ><strong>Open source</strong><span>Projects I contributed to</span></a
+      >
+      <a
+        class="lift"
+        data-to
+        style="--to: {{ hue_tabletist }}"
+        href="{{ '/tabletist/' | relative_url }}"
+        ><strong>Tabletist</strong><span>A database client in Rust</span></a
+      >
+      <a
+        class="lift"
+        data-to
+        style="--to: {{ hue_about }}"
+        href="{{ '/about' | relative_url }}"
+        ><strong>About</strong><span>The longer story</span></a
+      >
+      <a
+        class="lift"
+        data-to
+        style="--to: {{ hue_contact }}"
+        href="{{ '/contact-me' | relative_url }}"
+        ><strong>Contact</strong><span>Say hello</span></a
+      >
+    </nav>
 
-  <div class="site-footer__badge">
-    <a
-      href="https://www.simpleanalytics.com?utm_source=igor.works&utm_content=badge"
-      referrerpolicy="origin"
-      target="_blank"
-    >
-      <img
-        src="https://simpleanalyticsbadges.com/igor.works?background=fbfaf7&text=6b6660&logo=ff4f64&border=e4e0d8&radius=6&border-width=1&counter=false"
-        width="168"
-        height="40"
-        alt="Simple Analytics"
-        loading="lazy"
-        referrerpolicy="no-referrer"
-        crossorigin="anonymous"
-      />
-    </a>
+    <div class="site-footer__badge">
+      <a
+        href="https://www.simpleanalytics.com?utm_source=igor.works&utm_content=badge"
+        referrerpolicy="origin"
+        target="_blank"
+      >
+        <img
+          src="https://simpleanalyticsbadges.com/igor.works?background=fbfaf7&text=6b6660&logo=ff4f64&border=e4e0d8&radius=6&border-width=1&counter=false"
+          width="168"
+          height="40"
+          alt="Simple Analytics"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+          crossorigin="anonymous"
+        />
+      </a>
+    </div>
   </div>
 </footer>

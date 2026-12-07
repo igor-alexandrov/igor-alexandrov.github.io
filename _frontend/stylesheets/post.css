@@ -1,0 +1,190 @@
+/*
+ * A post opens on a deep band of its topic's color (the masthead), with
+ * the name bar, tags, title and summary on it. The article below sits on
+ * a pale paper of the same color.
+ */
+.masthead {
+  background-image: radial-gradient(
+    70rem 36rem at 90% -20%,
+    color-mix(in oklch, var(--accent) 26%, transparent),
+    transparent 70%
+  );
+}
+
+.post-head {
+  align-items: start;
+  padding: 4.5rem 0 4.25rem;
+
+  @media (max-width: 56em) {
+    padding: 3rem 0 3rem;
+  }
+}
+
+.post-head__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-top: 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--quiet);
+
+  @media (max-width: 56em) {
+    flex-direction: row;
+    gap: 1rem;
+    order: 1;
+    padding-top: 0;
+  }
+}
+
+.post-head__title {
+  view-transition-name: var(--vt);
+  max-width: 22em;
+  margin-top: 1.25rem;
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.post-head__lede {
+  max-width: 40rem;
+  margin-top: 1.25rem;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--quiet);
+}
+
+.post-body {
+  padding-top: 3.5rem;
+}
+
+.post-body__main {
+  min-width: 0;
+}
+
+.post-body__featured {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+  padding: 2rem;
+  border-radius: 14px;
+  background-color: var(--wash);
+
+  img {
+    max-height: 11rem;
+  }
+}
+
+.post-body__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 2.5rem;
+  border-radius: 14px;
+}
+
+.post-body__footer {
+  max-width: 42rem;
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.1rem;
+  font-size: 0.9rem;
+  color: var(--quiet);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    color: var(--quiet);
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+/* On this page: stays in view in the label column on wide screens. */
+.toc {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+
+  @media (min-width: 56em) {
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+  }
+
+  ul ul {
+    padding-left: 0.75rem;
+  }
+
+  a {
+    display: block;
+    padding: 0.3rem 0;
+    color: var(--quiet);
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.toc__title {
+  margin-bottom: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+/* Before and after this post, each on its own topic's color. */
+.read-more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+
+  @media (max-width: 42em) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.read-more__item {
+  color: var(--ink);
+}
+
+.read-more__meta {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--quiet);
+}
+
+.read-more__title {
+  display: block;
+  width: fit-content;
+  margin-top: 0.3rem;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.read-more__item:is(:hover, :focus-visible) .read-more__title {
+  color: var(--to-ink);
+}

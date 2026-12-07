@@ -2,16 +2,30 @@
 layout: default
 ---
 
-<article class="article">
-  <header class="article__header not-prose">
-    <h1 class="article__title">{{ page.title }}</h1>
-    {% if page.featured_image %}
-    <img
-      class="article__image not-prose"
-      src="{{ site.baseurl }}{{ page.featured_image }}"
-      alt="{% if page.featured_image_alt %}{{ page.featured_image_alt }}{% else %}{{ page.title }}{% endif %}"
-    />
-    {% endif %}
+<div class="page">
+  <header class="row page-head">
+    <div class="row__label"></div>
+    <div>
+      <h1 class="page-head__title">{{ page.title }}</h1>
+      {% if page.lede %}
+      <p class="lede">{{ page.lede }}</p>
+      {% endif %}
+    </div>
   </header>
-  {{ content }}
-</article>
+
+  <div class="row">
+    <div class="row__label">
+      {% if page.featured_image %}
+      <div class="portrait page__portrait">
+        <div class="frame">
+          <img
+            src="{{ site.baseurl }}{{ page.featured_image }}"
+            alt="{% if page.featured_image_alt %}{{ page.featured_image_alt }}{% else %}{{ page.title }}{% endif %}"
+          />
+        </div>
+      </div>
+      {% endif %}
+    </div>
+    <div class="prose">{{ content }}</div>
+  </div>
+</div>

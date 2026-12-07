@@ -1,0 +1,101 @@
+/*
+ * Tints. Every page, and any section that wants its own color, carries
+ * data-tint and a hue (--hue, an OKLCH angle from _data/tints.yml). This
+ * turns that one number into a palette: paper, a wash for hover fills,
+ * hairlines, quiet text, body text, ink for headings, and an accent.
+ *
+ * Light by default, dark when the reader prefers it, and "jewel" (a deep,
+ * saturated version of the color) for bands like the post masthead and the
+ * footer. Tints nest: a project card's stage has its own hue.
+ */
+:root {
+  --hue: 255;
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+  --mono: "Ubuntu Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --hover: 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  --image-tone: grayscale(1) contrast(1.08) brightness(1.04);
+}
+
+[data-tint] {
+  --paper: oklch(98.4% 0.012 var(--hue));
+  --wash: oklch(95.6% 0.026 var(--hue));
+  --line: oklch(91.2% 0.03 var(--hue));
+  --rule: oklch(84% 0.035 var(--hue));
+  --quiet: oklch(48% 0.045 var(--hue));
+  --text: oklch(27% 0.028 var(--hue));
+  --ink: oklch(18% 0.025 var(--hue));
+  --accent: oklch(54% 0.16 var(--hue));
+  --image-tint: oklch(58% 0.15 var(--hue));
+  --code-bg: oklch(99.4% 0.006 var(--hue));
+  background-color: var(--paper);
+  color: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-tint]:not([data-tone="light"]) {
+    --paper: oklch(17.5% 0.022 var(--hue));
+    --wash: oklch(22% 0.032 var(--hue));
+    --line: oklch(27% 0.034 var(--hue));
+    --rule: oklch(35% 0.04 var(--hue));
+    --quiet: oklch(73% 0.04 var(--hue));
+    --text: oklch(89% 0.018 var(--hue));
+    --ink: oklch(97% 0.01 var(--hue));
+    --accent: oklch(76% 0.13 var(--hue));
+    --image-tint: oklch(62% 0.14 var(--hue));
+    --code-bg: oklch(14% 0.018 var(--hue));
+  }
+}
+
+[data-tint][data-tone="jewel"] {
+  --paper: oklch(27% 0.085 var(--hue));
+  --wash: oklch(32% 0.09 var(--hue));
+  --line: oklch(37% 0.08 var(--hue));
+  --rule: oklch(45% 0.075 var(--hue));
+  --quiet: oklch(81% 0.055 var(--hue));
+  --text: oklch(93% 0.025 var(--hue));
+  --ink: oklch(98.5% 0.01 var(--hue));
+  --accent: oklch(80% 0.13 var(--hue));
+  --image-tint: oklch(60% 0.16 var(--hue));
+
+  @media (prefers-color-scheme: dark) {
+    --paper: oklch(22% 0.075 var(--hue));
+    --wash: oklch(27% 0.085 var(--hue));
+    --line: oklch(31% 0.075 var(--hue));
+  }
+}
+
+/*
+ * Links preview where they go. At rest a link wears the page's colors; on
+ * hover it takes its destination's hue (--to, set inline), and the
+ * destination's paper washes in behind it.
+ */
+a[data-to] {
+  --to-ink: oklch(44% 0.15 var(--to));
+  --to-wash: oklch(94.5% 0.045 var(--to));
+  transition:
+    color var(--hover),
+    background-color var(--hover),
+    box-shadow var(--hover),
+    text-decoration-color var(--hover);
+
+  &:is(:hover, :focus-visible) {
+    color: var(--to-ink);
+    text-decoration-color: var(--to-ink);
+    background-color: var(--to-wash);
+    box-shadow: 0 0 0 0.18em var(--to-wash);
+    border-radius: 0.2em;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  a[data-to] {
+    --to-ink: oklch(85% 0.11 var(--to));
+    --to-wash: oklch(30% 0.065 var(--to));
+  }
+}
+
+[data-tone="jewel"] a[data-to] {
+  --to-ink: oklch(90% 0.09 var(--to));
+  --to-wash: oklch(38% 0.1 var(--to));
+}

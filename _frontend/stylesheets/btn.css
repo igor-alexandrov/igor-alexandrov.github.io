@@ -1,9 +1,0 @@
-.btn-lg {
-  @apply btn;
-  @apply px-6 py-3;
-}
-
-.btn-wide {
-  @apply btn;
-  @apply w-full;
-}
