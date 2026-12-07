@@ -1,0 +1,38 @@
+{%- comment -%} One open source project Igor contributed to (from
+_data/contributions.yml): its name links to the project, the count links to his
+merged pull requests there. {%- endcomment -%} {%- assign c = include.project
+-%} {%- capture hue -%}{% include hue.html language=c.language %}{%- endcapture
+-%} {%- if c.host == 'gitlab' -%} {%- capture project_url
+%}https://gitlab.com/{{ c.repo }}{% endcapture -%} {%- capture merged_url
+%}https://gitlab.com/{{ c.repo
+}}/-/merge_requests?scope=all&state=merged&author_username={{ site.gitlab }}{%
+endcapture -%} {%- else -%} {%- capture project_url %}https://github.com/{{
+c.repo }}{% endcapture -%} {%- capture merged_url %}https://github.com/{{ c.repo
+}}/pulls?q=is%3Apr+is%3Amerged+author%3A{{ site.github }}{% endcapture -%} {%-
+endif -%}
+<li class="contrib">
+  <div>
+    <a
+      class="contrib__name"
+      href="{{ project_url }}"
+      data-to
+      style="--to: {{ hue }}"
+      >{{ c.name }}</a
+    >
+    <span class="contrib__repo"
+      >{% if c.host == 'gitlab' %}GitLab · {% endif %}{{ c.repo }}</span
+    >
+    {%- if c.archived %}<span class="badge">Archived</span>{% endif %} {% if
+    c.description %}
+    <p class="contrib__description">{{ c.description }}</p>
+    {% endif %}
+  </div>
+  <span class="list__meta">
+    <span class="topic" style="--to: {{ hue }}">{{ c.language }}</span>
+    <a class="contrib__merged" href="{{ merged_url }}">{{ c.merged }} merged</a>
+    <span
+      >{% if c.since == c.until %}{{ c.since }}{% else %}{{ c.since }}–{{
+      c.until }}{% endif %}</span
+    >
+  </span>
+</li>

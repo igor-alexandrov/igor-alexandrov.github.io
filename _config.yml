@@ -31,6 +31,7 @@ twitter:
   username: "igor_alexandrov"
   card: summary_large_image
 github: "igor-alexandrov"
+gitlab: "igor-alexandrov"
 linkedin: "igor-aleksandrov"
 youtube: "@RubyAndBeyond"
 
@@ -39,14 +40,19 @@ navigation:
   - text: Tabletist
     url: /tabletist/
     highlight: true
+    tint: tabletist
   - text: Writing
     url: /archive
+    tint: writing
   - text: Talks
     url: /public-speeches
+    tint: talks
+  - text: Open source
+    url: /open-source
+    tint: opensource
   - text: About
     url: /about
-  - text: RSS
-    url: /feed.xml
+    tint: about
 
 include:
   - robots.txt

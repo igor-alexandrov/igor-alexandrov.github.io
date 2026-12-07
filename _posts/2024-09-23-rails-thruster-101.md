@@ -6,7 +6,7 @@ tags:
   - Ruby
   - Rails
   - DevOps
-  - kamal
+  - Kamal
 featured: false
 hidden: false
 ---

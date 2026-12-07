@@ -5,6 +5,7 @@ featured_image: /assets/images/igor.jpeg
 featured_image_alt: Igor Alexandrov
 twitter:
   card: summary
+tint: about
 ---
 
 I am a Ruby/Rails engineer, Open Source contributor, JetRockets CTO, and co-founder. I have been working with Ruby since 2008 and with Rails since 2009, and my overall commercial experience in programming is 20 years. I started working with Rails when it was at version 2.2 and never stopped since then. These days I also write Rust: [Tabletist](/tabletist/), my native database client, is built with it.

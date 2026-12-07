@@ -1,20 +1,48 @@
-# Shown in "Things I've made" on the home page, in this order.
+# Shown in "Made" on the home page, in this order. `hue` colors the card's
+# stage (see _data/tints.yml); `image` is a screenshot shown on it;
+# `archived: true` marks a project that is no longer maintained.
+# `stars` are refreshed by bin/update-projects, from `repo` or a github.com `url`.
 - name: Tabletist
   url: /tabletist/
-  meta: Rust · ★ 213
+  repo: igor-alexandrov/tabletist
+  language: Rust
+  stars: 288
+  hue: 45
+  image: /assets/images/posts/2026-11-30/files-join.png
   description: A native database client. Read-only on production by default, every edit in one transaction.
 
 - name: Metka
   url: https://github.com/metka-ruby/metka
-  meta: Ruby · ★ 77
+  language: Ruby
+  stars: 77
+  hue: 330
   description: Tagging for Rails with no join tables.
+
+- name: kamal-deploy
+  url: https://github.com/igor-alexandrov/kamal-deploy
+  language: GitHub Action
+  stars: 36
+  hue: 235
+  description: A GitHub Action that builds your Docker image and deploys it with Kamal.
 
 - name: essie3
   url: https://github.com/igor-alexandrov/essie3
-  meta: Go · ★ 35
+  language: Go
+  stars: 35
+  hue: 205
   description: A tiny S3-compatible server for development and tests.
+
+- name: jekyll-og-image
+  url: https://github.com/igor-alexandrov/jekyll-og-image
+  language: Ruby · Jekyll
+  stars: 31
+  hue: 280
+  description: GitHub-style Open Graph images for Jekyll sites. This site's link previews come from it.
 
 - name: Wiselinks
   url: https://github.com/igor-alexandrov/wiselinks
-  meta: 2012 · ★ 717
+  language: Ruby · 2012
+  stars: 716
+  hue: 15
+  archived: true
   description: Faster page loads for Rails, before Turbolinks was a thing.

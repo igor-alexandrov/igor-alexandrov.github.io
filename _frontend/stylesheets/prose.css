@@ -1,0 +1,137 @@
+/*
+ * Articles and reading pages. The typography plugin sets the rhythm; this
+ * puts it in the page's colors, headings in the serif, and code on a card.
+ */
+.prose {
+  max-width: 42rem;
+  font-size: 1rem;
+  line-height: 1.75;
+
+  :is(h2, h3, h4) {
+    font-family: var(--serif);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  h2 {
+    font-size: 1.65rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  a {
+    font-weight: inherit;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+    text-decoration-color: color-mix(in oklch, var(--accent) 65%, transparent);
+    transition: text-decoration-color var(--hover);
+
+    &:hover {
+      text-decoration-color: var(--accent);
+    }
+  }
+
+  :not(pre) > code {
+    padding: 0.1em 0.35em;
+    border-radius: 0.3em;
+    background-color: var(--wash);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.95em;
+    font-weight: 400;
+
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
+
+  pre {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background-color: var(--code-bg);
+    color: var(--text);
+  }
+
+  blockquote {
+    border-left-color: var(--accent);
+    font-style: normal;
+  }
+
+  figure:has(> blockquote) {
+    padding: 1rem 1.5rem 1.5rem;
+    border-radius: 12px;
+    background-color: var(--wash);
+  }
+
+  img {
+    border-radius: 8px;
+  }
+}
+
+/* Code in the dark: Prism's light theme, inverted to suit. */
+@media (prefers-color-scheme: dark) {
+  code[class*="language-"],
+  pre[class*="language-"] {
+    color: var(--text);
+    text-shadow: none;
+  }
+
+  .token.comment,
+  .token.prolog,
+  .token.doctype,
+  .token.cdata {
+    color: oklch(68% 0.03 var(--hue));
+  }
+
+  .token.punctuation {
+    color: oklch(72% 0.02 var(--hue));
+  }
+
+  .token.property,
+  .token.tag,
+  .token.boolean,
+  .token.number,
+  .token.constant,
+  .token.symbol,
+  .token.deleted {
+    color: oklch(78% 0.14 350);
+  }
+
+  .token.selector,
+  .token.attr-name,
+  .token.string,
+  .token.char,
+  .token.builtin,
+  .token.inserted {
+    color: oklch(82% 0.14 130);
+  }
+
+  .token.operator,
+  .token.entity,
+  .token.url,
+  .language-css .token.string,
+  .style .token.string {
+    color: oklch(80% 0.1 70);
+    background: none;
+  }
+
+  .token.atrule,
+  .token.attr-value,
+  .token.keyword {
+    color: oklch(78% 0.12 230);
+  }
+
+  .token.function,
+  .token.class-name {
+    color: oklch(76% 0.15 10);
+  }
+
+  .token.regex,
+  .token.important,
+  .token.variable {
+    color: oklch(82% 0.14 75);
+  }
+}

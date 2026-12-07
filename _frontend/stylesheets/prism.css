@@ -161,7 +161,7 @@ pre[class*="language-"].line-numbers > code {
 	width: 3em; /* works for line-numbers below 1000 lines */
 	letter-spacing: -1px;
 	/* border-right: 1px solid #999; */
-  @apply border-r border-gray-500;
+  border-right: 1px solid var(--rule);
 
 	-webkit-user-select: none;
 	-moz-user-select: none;
@@ -250,5 +250,18 @@ div.code-toolbar > .toolbar > .toolbar-item > span:hover {
 }
 
 div.code-toolbar > .toolbar > .toolbar-item > button {
-  @apply btn;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background-color: var(--paper);
+  color: var(--quiet);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+div.code-toolbar > .toolbar > .toolbar-item > button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }

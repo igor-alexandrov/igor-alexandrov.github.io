@@ -1,0 +1,55 @@
+# Every page and link on the site has a color, given here as an OKLCH hue
+# (0–360). The CSS turns one hue into a whole palette (paper, wash, rules,
+# text, ink, accent), light and dark, so a hue is all a page needs.
+#
+# A page takes `tint:` from its front matter (a section name below, or a
+# number), else the hue of its first tag, else `default`. A link to a page
+# takes that page's hue, so hovering a link previews where it goes.
+
+default: 255
+
+sections:
+  home: 20
+  writing: 20
+  talks: 185
+  about: 70
+  contact: 300
+  tabletist: 45
+  jetrockets: 265
+  kamal: 235
+  opensource: 150
+
+tags:
+  Ruby: 15
+  Rails: 25
+  Docker: 245
+  Kamal: 235
+  kamal: 235
+  DevOps: 215
+  Traefik: 200
+  AWS: 60
+  Rust: 45
+  Tabletist: 45
+  Today You Learned: 150
+  TIL: 150
+  Captain Speaks: 245
+  Performance: 300
+  Walkthrough: 325
+  HTML: 35
+  GitHub: 280
+  Software-Design: 270
+  Object-Oriented-Programming: 270
+  Writebook: 85
+  Once: 85
+  Maybe: 165
+
+# Languages color the open source contributions.
+languages:
+  Ruby: 15
+  Rust: 45
+  Crystal: 265
+  Docs: 230
+  JavaScript: 95
+  Elixir: 300
+  Shell: 145
+  Web: 330

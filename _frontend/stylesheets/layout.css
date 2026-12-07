@@ -1,0 +1,531 @@
+/*
+ * The grid: a label column on the left, content on the right, rows split by
+ * a hairline. Stacks on narrow screens. Every page uses the same width, so
+ * the name bar, rows and footer always line up.
+ */
+.page {
+  --gutter: 2rem;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+
+  @media (max-width: 42em) {
+    --gutter: 1.25rem;
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 3rem;
+  padding: 3.5rem 0;
+  border-top: 1px solid var(--line);
+
+  @media (max-width: 56em) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: 2.5rem 0;
+  }
+}
+
+main > .page > .row:first-child,
+.row.page-head,
+.row.intro,
+.row.post-head,
+.row.post-body {
+  border-top: 0;
+}
+
+.row__label {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+
+  a {
+    color: inherit;
+  }
+}
+
+.row__note {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--quiet);
+}
+
+.lede {
+  max-width: 40rem;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+/* Links inside running text: underlined in the page's accent. */
+:is(.lede, .more, .intro__statement, .site-footer__bio, .talk__title) a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in oklch, var(--accent) 65%, transparent);
+
+  &:hover {
+    text-decoration-color: var(--accent);
+  }
+}
+
+.more {
+  margin-top: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/*
+ * The name bar: same spot, same size on every page. It's named for view
+ * transitions, so it holds still while the page under it changes.
+ */
+.site-top {
+  view-transition-name: site-top;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1.5rem;
+}
+
+.site-top__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.5rem;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.site-top__portrait {
+  view-transition-name: portrait;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+}
+
+/* On home the big portrait is the one that travels to the next page. */
+.site-top--home .site-top__portrait {
+  view-transition-name: none;
+}
+
+.site-top__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-right: -0.7rem;
+
+  @media (max-width: 42em) {
+    margin-left: -0.7rem;
+  }
+}
+
+.site-top__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--quiet);
+
+  &[data-to]:is(:hover, :focus-visible) {
+    box-shadow: none;
+    border-radius: 999px;
+  }
+
+  &[aria-current="page"] {
+    color: var(--ink);
+    background-color: var(--wash);
+  }
+}
+
+.site-top__link--highlight {
+  color: var(--ink);
+
+  &::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: oklch(64% 0.17 var(--to));
+  }
+}
+
+/*
+ * Photos are gray, recolored in the tint of the surface they sit on, and
+ * come into full color when you point at them.
+ */
+.frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-mask-image: linear-gradient(#000, #000);
+  mask-image: linear-gradient(#000, #000);
+
+  picture {
+    display: contents;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    filter: var(--image-tone);
+    transition: filter var(--hover);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--image-tint);
+    mix-blend-mode: color;
+    opacity: 0.6;
+    pointer-events: none;
+    transition: opacity var(--hover);
+  }
+}
+
+:is(a:hover, a:focus-visible, .portrait:hover) .frame,
+a.frame:is(:hover, :focus-visible) {
+  img {
+    filter: none;
+  }
+
+  &::after {
+    opacity: 0;
+  }
+}
+
+/* A round portrait with a disc of the page's accent peeking out behind. */
+.portrait {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 50%;
+    background-color: var(--accent);
+    transform: translate(5%, 4%);
+    transition: transform var(--hover);
+  }
+
+  &:hover::before {
+    transform: translate(7%, 6%);
+  }
+
+  .frame {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+}
+
+/* Icons for elsewhere: GitHub, YouTube, X, LinkedIn, RSS. */
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  margin-left: -0.6rem;
+
+  a {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    color: var(--ink);
+    transition:
+      background-color var(--hover),
+      color var(--hover);
+
+    &:is(:hover, :focus-visible) {
+      background-color: var(--wash);
+      color: var(--accent);
+    }
+  }
+
+  svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: currentColor;
+  }
+}
+
+/* Lists: a title and a quiet note, one per row. */
+.list {
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+
+    &:first-child {
+      padding-top: 0.1rem;
+    }
+
+    @media (max-width: 42em) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.2rem;
+    }
+  }
+
+  a {
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+}
+
+.list__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 0.25rem 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--quiet);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+
+  @media (max-width: 42em) {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+/* A topic: small caps in mono, with a dot of its color. */
+.topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: oklch(64% 0.16 var(--to, var(--hue)));
+  }
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  vertical-align: 0.12em;
+  background-color: color-mix(in oklch, var(--accent) 16%, transparent);
+  color: color-mix(in oklch, var(--accent) 70%, var(--ink));
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Tag chips, at the top of posts and the Writing page. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+
+  &::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: oklch(66% 0.16 var(--to));
+  }
+
+  &[data-to]:is(:hover, :focus-visible) {
+    border-color: transparent;
+    box-shadow: none;
+    border-radius: 999px;
+  }
+}
+
+/*
+ * Lift: on hover a link rises onto a surface of its destination's color,
+ * padded out past its edges, so its contents stay on the grid.
+ */
+a.lift {
+  --lift-pad: 0.9rem;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  transition: transform var(--hover);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--lift-pad));
+    z-index: -1;
+    border-radius: 18px;
+    background-color: var(--to-wash, var(--wash));
+    box-shadow: 0 0.75rem 2rem -0.75rem rgb(0 0 0 / 0.25);
+    opacity: 0;
+    transition: opacity var(--hover);
+    pointer-events: none;
+  }
+
+  &:is(:hover, :focus-visible) {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::before {
+      opacity: 1;
+      outline: 2px solid var(--accent);
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+
+      &::before {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--hover);
+
+  &:hover {
+    background-color: var(--accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* An open source project: name, repository and what it is; the language,
+   merged pull requests and years on the right. */
+.contrib {
+  > div {
+    min-width: 0;
+  }
+}
+
+.list a.contrib__name {
+  font-weight: 600;
+}
+
+.contrib__repo {
+  margin-left: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--quiet);
+  overflow-wrap: anywhere;
+}
+
+.contrib__description {
+  margin-top: 0.1rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--quiet);
+}
+
+.list a.contrib__merged {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.18em;
+
+  &:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+}
+
+/* The next row's top border closes the group. */
+.row--topic .list > li:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 42em) {
+  .contrib__repo {
+    display: block;
+    margin-left: 0;
+  }
+}
+
+/* Grouped by language already, so each row needn't repeat it. */
+.row--topic .contrib .topic {
+  display: none;
+}

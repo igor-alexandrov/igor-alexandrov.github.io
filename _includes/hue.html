@@ -1,0 +1,10 @@
+{%- comment -%} Prints the hue of a page, post or link target, from
+_data/tints.yml. Pass one of: of=page (a page or post), tint="talks" (a section
+name or a number), tag="Rails", or language="Ruby". {%- endcomment -%} {%-
+assign _tints = site.data.tints -%} {%- assign _hue = nil -%} {%- assign _tint =
+include.tint | default: include.of.tint -%} {%- if _tint -%} {%- assign _hue =
+_tints.sections[_tint] | default: _tint -%} {%- elsif include.language -%} {%-
+assign _hue = _tints.languages[include.language] -%} {%- else -%} {%- assign
+_tag = include.tag | default: include.of.tags.first -%} {%- if _tag -%}{%-
+assign _hue = _tints.tags[_tag] -%}{%- endif -%} {%- endif -%} {{- _hue |
+default: _tints.default -}}
