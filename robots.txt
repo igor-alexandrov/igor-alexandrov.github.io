@@ -8,6 +8,7 @@ sitemap: {{ "/sitemap.xml" | prepend: site.baseurl | prepend: site.url }}
 # llms-txt: {{ "/llms.txt" | prepend: site.baseurl | prepend: site.url }}
 
 user-agent: *
+content-signal: search=yes, ai-input=yes, ai-train=yes
 disallow: /demos/
 
 user-agent: EmailCollector
