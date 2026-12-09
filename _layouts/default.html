@@ -7,7 +7,13 @@
     <meta name="earlyhound-verification" content="eh-1VKmhyo5c4FT_6exJDIM9Q" />
     <meta name="color-scheme" content="light dark" />
 
-    {% seo %}
+    {% seo %} {% if page.markdown_alternate_url %}
+    <link
+      rel="alternate"
+      type="text/markdown"
+      href="{{ page.markdown_alternate_url | absolute_url }}"
+    />
+    {% endif %}
 
     <link
       rel="shortcut icon"

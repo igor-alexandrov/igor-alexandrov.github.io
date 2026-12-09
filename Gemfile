@@ -23,3 +23,5 @@ group :jekyll_plugins do
   # gem "jekyll-og-image", path: "../jekyll-og-image"
   gem "jekyll-og-image", "~> 1.4"
 end
+
+gem "reverse_markdown", "~> 3.1"
