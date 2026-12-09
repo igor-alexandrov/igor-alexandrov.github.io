@@ -1,0 +1,39 @@
+# Ruby & Beyond
+
+> The personal site of Igor Aleksandrov: Ruby and Rails engineer since 2008, CTO and co-founder of JetRockets, Docker Captain, and the author of Tabletist. He writes about Rails, deploying with Kamal and Docker, and building a native app in Rust.
+
+## About Igor
+
+- [Who am I?](https://igor.works/about): Background, work at JetRockets, mentoring, and how Rust came into the picture.
+- [Public Speeches](https://igor.works/public-speeches): Conference talks, meetups and podcasts since 2013, with links to the recordings.
+- [Open source](https://igor.works/open-source): The open-source projects Igor has contributed to, from Kamal and Rails to Crystal and dry-rb, grouped by language with merged pull request counts.
+- [Docker Captain of the Year](https://igor.works/blog/docker-captain-of-the-year): Docker's 2026 recognition of Igor's work in the Docker community.
+
+## Tabletist
+
+- [Tabletist](https://igor.works/tabletist/): Product page for Igor's native database client for PostgreSQL, MySQL, MariaDB, SQLite, BigQuery and Redis, and for CSV, Parquet and JSON files.
+- [How Tabletist is built](https://igor.works/blog/how-tabletist-is-built-a-native-database-client-in-rust-and-egui): The architecture of a native Rust and egui app, read from its own code: the rules the compiler holds, tests that read the source, and UI tests without a screen.
+
+## Deploying with Kamal and Docker
+
+- [Kamal cheat sheet](https://igor.works/blog/kamal-cheat-sheet): The Kamal commands Igor uses day to day, with a comment on each.
+- [How To Use Basecamp's Kamal With AWS and GitHub](https://igor.works/blog/how-to-use-basecamps-kamal-with-aws-and-github): A full walkthrough of deploying a Rails app to AWS with Kamal and GitHub Actions.
+- [Evolution of GitHub Action for Kamal](https://igor.works/blog/evolution-of-github-action-for-kamal): How a 30-line deploy workflow grew into a reusable, configurable GitHub Action for Kamal.
+- [Rails Dockerfile Best Practices – Part 1: Image Slimming](https://igor.works/blog/rails-dockerfile-best-practices-part-1-image-slimming): The default Rails Dockerfile, line by line, and how to make the image smaller.
+- [Rails Thruster 101](https://igor.works/blog/rails-thruster-101): What Basecamp's Thruster proxy does for a Rails app and how to set it up.
+- [Use Docker to template local database](https://igor.works/blog/use-docker-to-template-local-database): Resetting a large local development database in seconds with a Docker image as a template.
+
+## Rails
+
+- [18 Tools and Techniques to Improve Rails Application Performance](https://igor.works/blog/18-tools-and-techniques-to-improve-rails-application-performance): JetRockets' toolbox for faster responses, tests, deploys and front ends.
+- [Upgrading Rails application from 7.1 to 7.2](https://igor.works/blog/upgrading-rails-application-from-71-to-72): A real production app upgraded step by step, with every change explained.
+- [From Service Objects to Object Design](https://igor.works/blog/from-service-objects-to-object-design): Refactoring a service object into plain object-oriented Ruby, from a real bug.
+- [Validate belongs_to association in Rails](https://igor.works/blog/validate-belongs-to-association-in-rails): The surprises an optional `belongs_to` brings and how to validate it correctly.
+
+## Optional
+
+- [Writing](https://igor.works/archive): Every post on the site, newest first.
+- [RSS feed](https://igor.works/feed.xml): Full feed of posts.
+- [Upgrading Rails application from 7.0 to 7.1](https://igor.works/blog/upgrading-rails-application-from-70-to-71): The earlier upgrade guide in the same series.
+- [Traefik Tuning for Rails Applications (part 1)](https://igor.works/blog/traefik-tunning-for-rails-applications-part-1): Configuring Traefik as a reverse proxy for Rails, from the Kamal 1 era.
+- [GitHub](https://github.com/igor-alexandrov): Igor's own open-source projects, including kamal-deploy, Metka, essie3, jekyll-og-image and Wiselinks.
