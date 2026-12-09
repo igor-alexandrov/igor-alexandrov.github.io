@@ -43,7 +43,7 @@
 }
 
 .home__featured {
-  @apply ml-2 font-inter text-xs font-medium tracking-[0.06em] text-accent uppercase;
+  @apply ml-1 font-inter text-xs font-medium tracking-[0.06em] text-accent uppercase;
 }
 
 .home__talks {

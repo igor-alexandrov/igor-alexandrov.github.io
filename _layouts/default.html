@@ -5,7 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="earlyhound-verification" content="eh-1VKmhyo5c4FT_6exJDIM9Q" />
 
-    {% seo %}
+    {% seo %} {% if page.markdown_url %}
+    <link
+      rel="alternate"
+      type="text/markdown"
+      href="{{ page.markdown_url | absolute_url }}"
+    />
+    {% endif %}
 
     <link
       rel="shortcut icon"

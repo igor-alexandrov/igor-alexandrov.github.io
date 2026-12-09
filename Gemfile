@@ -11,6 +11,9 @@ gem "ruby-vips"
 
 gem "rackup"
 
+# Converts rendered page HTML into the Markdown served at <url>.md (see _plugins/markdown_pages.rb).
+gem "reverse_markdown", "~> 3.0"
+
 gem "rubocop-rails-omakase", require: false
 
 group :jekyll_plugins do
