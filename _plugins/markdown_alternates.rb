@@ -14,8 +14,9 @@ require "reverse_markdown"
 # A page opts out with `markdown_alternate: false` in its front matter.
 module MarkdownAlternates
   SKIPPED_LAYOUTS = [ nil, "none", "redirect" ].freeze
-  DROPPED_NODES = "form, script, style, svg, button, a[aria-hidden='true']"
+  DROPPED_NODES = "form, script, style, svg, button, [aria-hidden='true'], a img"
   INLINE_NODES = %w[a span time em strong code].freeze
+  CARD_NAME = "[class*='__name'], [class*='__title']"
 
   # Definition lists become "- term — description" bullets.
   class DefinitionList < ReverseMarkdown::Converters::Base
@@ -74,11 +75,39 @@ module MarkdownAlternates
   def from_html(html)
     fragment = Nokogiri::HTML5.fragment(html)
     fragment.css(DROPPED_NODES).each(&:remove)
+    flatten_block_links(fragment)
+    flatten_list_items(fragment)
     separate_inline_nodes(fragment)
 
     ReverseMarkdown.convert(fragment.to_html, github_flavored: true, unknown_tags: :bypass)
       .gsub("&nbsp;", " ")
       .gsub(/[ \t]+$/, "")
+  end
+
+  # A link wrapped around a whole card becomes a bullet: its name is the link
+  # text and the rest of the card follows it. A run of cards becomes a list.
+  def flatten_block_links(fragment)
+    fragment.css("a").select { |a| a.element_children.any? { |c| c.element_children.any? } }.each do |a|
+      name = a.at_css(CARD_NAME)&.remove&.text&.strip || a.element_children.first.remove.text.strip
+      a.css(".sr-only").each { |n| n.replace(Nokogiri::XML::Text.new(n.text, fragment.document)) }
+      rest = a.xpath(".//text()").map { |t| t.text.split.join(" ") }.reject(&:empty?).join(" · ")
+      item = Nokogiri::XML::Node.new("li", fragment.document)
+      link = Nokogiri::XML::Node.new("a", fragment.document)
+      link["href"] = a["href"]
+      link.content = name
+      item.add_child(link)
+      item.add_child(" — #{rest}") unless rest.empty?
+      a.replace(item)
+    end
+    fragment.css("li").map(&:parent).uniq.each { |list| list.name = "ul" unless %w[ul ol].include?(list.name) }
+  end
+
+  # Keeps each list item on one line when its content is split into blocks.
+  def flatten_list_items(fragment)
+    fragment.css("li div, li p").each do |block|
+      block.add_previous_sibling(" ")
+      block.replace(block.children)
+    end
   end
 
   # Browsers render the whitespace between inline elements as a space, but
@@ -100,13 +129,18 @@ module MarkdownAlternates
   def compose(doc, body)
     body = body.gsub(doc.site.config["excerpt_separator"].to_s, "") if doc.site.config["excerpt_separator"]
     body = body.strip.gsub(/\n{3,}/, "\n\n")
-    header = [ heading(doc, body), video(doc) ].compact
+    header = [ heading(doc), video(doc) ].compact
     [ *header, body ].join("\n\n") + "\n"
   end
 
-  def heading(doc, body)
+  # Pages written in HTML render their own <h1>; Markdown pages get it from
+  # the layout, so the copy needs one.
+  def heading(doc)
     title = doc.data["title"]
-    "# #{title.gsub('&nbsp;', ' ')}" if title && !body.match?(/\A# /)
+    return unless title
+    return if !markdown_source?(doc) && doc.content.match?(/<h1[\s>]/)
+
+    "# #{title.gsub('&nbsp;', ' ')}"
   end
 
   def video(doc)
