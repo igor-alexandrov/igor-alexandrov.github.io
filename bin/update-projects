@@ -1,0 +1,188 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Refreshes the numbers in _data/projects.yml and _data/contributions.yml from
+# GitHub and GitLab, leaving everything else in those files as it is:
+#
+# - `stars:` for every project;
+# - `merged:`, `since:` and `until:` for the projects Igor contributed to:
+#   how many of his pull requests (merge requests on GitLab) were merged, and
+#   the years the first and the latest of them were opened; plus the file's
+#   `updated:` date.
+#
+#   bin/update-projects
+#
+# A project's repository comes from its `repo:` (with `host: gitlab` for
+# GitLab), or else from a github.com `url:`. Whose pull requests count is set
+# by `github:` and `gitlab:` in _config.yml. GitHub needs a token: GITHUB_TOKEN
+# if set, otherwise the one `gh auth token` prints. GitLab is read without one.
+
+require "date"
+require "json"
+require "net/http"
+require "uri"
+require "yaml"
+
+Encoding.default_external = Encoding::UTF_8
+
+ROOT = File.expand_path("..", __dir__)
+FILES = %w[_data/projects.yml _data/contributions.yml].map { |f| File.join(ROOT, f) }
+FIELDS = %w[stars merged since until].freeze
+
+config = YAML.safe_load_file(File.join(ROOT, "_config.yml"), permitted_classes: [ Date, Time ])
+AUTHORS = { "github" => config["github"], "gitlab" => config["gitlab"] }.freeze
+
+# An entry's repository and the line each of its numbers is on.
+Project = Struct.new(:host, :repo, :lines, keyword_init: true) do
+  def key = "#{host}:#{repo.downcase}"
+  def merged? = lines.key?("merged")
+end
+
+# Read line by line, not as YAML, so that writing the numbers back keeps the
+# files' comments, quoting and layout.
+def projects_in(lines)
+  projects = []
+  entry = nil
+
+  finish = lambda do
+    next if entry.nil? || entry[:lines].empty?
+
+    repo = entry[:repo] || entry[:url].to_s[%r{\Ahttps://github\.com/([^/\s]+/[^/\s]+)}, 1]
+    next warn("No repository for the entry around line #{entry[:lines].values.first + 1}, skipped") unless repo
+
+    projects << Project.new(host: entry[:host] || "github", repo: repo.delete_suffix(".git"), lines: entry[:lines])
+  end
+
+  lines.each_with_index do |line, index|
+    if line.match?(/\A\s*- /)
+      finish.call
+      entry = { lines: {} }
+    end
+    next unless entry
+
+    case line
+    when /\A[\s-]*repo:\s*(\S+)/ then entry[:repo] = Regexp.last_match(1)
+    when /\A[\s-]*host:\s*(\S+)/ then entry[:host] = Regexp.last_match(1)
+    when /\A[\s-]*url:\s*(\S+)/ then entry[:url] = Regexp.last_match(1)
+    when /\A[\s-]*(#{FIELDS.join('|')}):\s*\d+\s*\z/o then entry[:lines][Regexp.last_match(1)] = index
+    end
+  end
+  finish.call
+
+  projects
+end
+
+def github_token
+  ENV["GITHUB_TOKEN"].to_s.strip.then { |t| t.empty? ? `gh auth token 2>/dev/null`.strip : t }
+end
+
+def request(uri, body: nil, headers: {})
+  http = Net::HTTP.new(uri.host, uri.port)
+  http.use_ssl = true
+  req = body ? Net::HTTP::Post.new(uri) : Net::HTTP::Get.new(uri)
+  req["User-Agent"] = "update-projects"
+  headers.each { |name, value| req[name] = value }
+  req.body = body if body
+
+  res = http.request(req)
+  abort "#{uri.host} answered #{res.code}: #{res.body[0, 200]}" unless res.is_a?(Net::HTTPSuccess)
+  JSON.parse(res.body)
+end
+
+def github_query(query)
+  token = github_token
+  abort "Set GITHUB_TOKEN or sign in with `gh auth login` to read GitHub." if token.empty?
+
+  data = request(
+    URI("https://api.github.com/graphql"),
+    body: { query: query }.to_json,
+    headers: { "Authorization" => "bearer #{token}", "Content-Type" => "application/json" }
+  )
+  Array(data["errors"]).each { |e| warn "GitHub: #{e['message']}" }
+  data["data"] || {}
+end
+
+# The numbers for one project: { "stars" => 123, "merged" => 4, ... }.
+def merged_numbers(dates)
+  years = dates.compact.map { |d| d[0, 4].to_i }
+  { "merged" => dates.size, "since" => years.min, "until" => years.max }.compact
+end
+
+# GitHub in a few GraphQL queries (one big one times out): stars for each
+# repository, and a search for the author's merged pull requests in each one
+# that needs them.
+def github_numbers(projects)
+  projects.each_slice(8).map { |batch| github_batch(batch) }.reduce({}, :merge)
+end
+
+def github_batch(projects)
+  fields = projects.each_with_index.flat_map do |project, i|
+    owner, name = project.repo.split("/", 2)
+    field = [ %(s#{i}: repository(owner: #{owner.to_json}, name: #{name.to_json}) { stargazerCount }) ]
+    if project.merged?
+      search = "repo:#{project.repo} is:pr is:merged author:#{AUTHORS.fetch('github')}"
+      field << %(m#{i}: search(type: ISSUE, first: 100, query: #{search.to_json}) { issueCount nodes { ... on PullRequest { createdAt } } })
+    end
+    field
+  end
+  data = github_query("{ #{fields.join(' ')} }")
+
+  projects.each_with_index.to_h do |project, i|
+    numbers = {}
+    numbers["stars"] = data.dig("s#{i}", "stargazerCount") if data["s#{i}"]
+    if (search = data["m#{i}"])
+      numbers.merge!(merged_numbers(search["nodes"].map { |pr| pr["createdAt"] }))
+      numbers["merged"] = search["issueCount"]
+    end
+    [ project.key, numbers ]
+  end
+end
+
+def gitlab_numbers(projects)
+  projects.to_h do |project|
+    base = "https://gitlab.com/api/v4/projects/#{URI.encode_www_form_component(project.repo)}"
+    numbers = { "stars" => request(URI(base))["star_count"] }
+    if project.merged?
+      query = URI.encode_www_form(state: "merged", scope: "all", author_username: AUTHORS.fetch("gitlab"), per_page: 100)
+      numbers.merge!(merged_numbers(request(URI("#{base}/merge_requests?#{query}")).map { |mr| mr["created_at"] }))
+    end
+    [ project.key, numbers ]
+  end
+end
+
+files = FILES.to_h { |path| [ path, File.readlines(path) ] }
+projects = files.transform_values { |lines| projects_in(lines) }
+
+# One project can be in both files; ask for it once, with everything either needs.
+unique = projects.values.flatten.group_by(&:key).values.map do |same|
+  same.first.dup.tap { |p| p.lines = same.map(&:lines).reduce(:merge) }
+end
+by_host = unique.group_by(&:host)
+(by_host.keys - %w[github gitlab]).each { |host| warn "Unknown host #{host}, skipped" }
+
+numbers = github_numbers(by_host.fetch("github", [])).merge(gitlab_numbers(by_host.fetch("gitlab", [])))
+
+changed = 0
+files.each do |path, lines|
+  projects[path].each do |project|
+    found = numbers.fetch(project.key, {})
+    project.lines.each do |field, index|
+      value = found[field]
+      next warn("#{project.repo}: no #{field} found on #{project.host}, left as it was") unless value
+
+      old = lines[index][/\d+/].to_i
+      next if old == value
+
+      lines[index] = lines[index].sub(/\d+/, value.to_s)
+      puts format("%-18s %-34s %-7s %6d -> %d", File.basename(path), project.repo, field, old, value)
+      changed += 1
+    end
+  end
+
+  if projects[path].any?(&:merged?)
+    lines.map! { |line| line.sub(/\A(updated:\s*)\d{4}-\d{2}-\d{2}/) { "#{Regexp.last_match(1)}#{Date.today.iso8601}" } }
+  end
+  File.write(path, lines.join)
+end
+
+puts changed.zero? ? "All numbers are current." : "Updated #{changed} number#{'s' unless changed == 1}."

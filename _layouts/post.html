@@ -2,55 +2,95 @@
 layout: default
 ---
 
-<article
-  class="line-numbers article"
-  itemscope
-  itemtype="https://schema.org/Article"
->
-  <header class="article__header not-prose">
-    <div class="meta">
-      <time
-        itemprop="datePublished"
-        content="{{ page.date | date: '%Y-%m-%d' }}"
-        datetime="{{ page.date | date: '%Y-%m-%d' }}"
-        >{{ page.date | date: "%B %-d, %Y" }}</time
-      >
+{%- assign minutes = content | number_of_words | divided_by: 220 | plus: 1 -%}
+<div class="masthead" data-tint data-tone="jewel">
+  <div class="page">
+    {% include header.html %}
+
+    <div class="row post-head" id="main">
+      <div class="row__label post-head__meta">
+        <time
+          itemprop="datePublished"
+          datetime="{{ page.date | date: '%Y-%m-%d' }}"
+          >{{ page.date | date: "%B %-d, %Y" }}</time
+        >
+        <span>{{ minutes }} min read</span>
+      </div>
+
+      <div>
+        {% if page.tags.size > 0 %}
+        <nav class="tags" aria-label="Topics">
+          {%- for tag in page.tags %} {%- capture hue -%}{% include hue.html
+          tag=tag %}{%- endcapture %}
+          <a
+            class="tag"
+            data-to
+            style="--to: {{ hue }}"
+            href="{{ site.baseurl }}/archive#{{ tag | cgi_escape }}"
+            rel="tag"
+            >{{ tag }}</a
+          >
+          {%- endfor %}
+        </nav>
+        {% endif %}
+        <h1
+          class="post-head__title"
+          itemprop="headline"
+          style="--vt: post-{{ page.slug | slugify }}"
+        >
+          {{ page.title }}
+        </h1>
+        {% if page.description %}
+        <p class="post-head__lede">{{ page.description }}</p>
+        {% endif %}
+      </div>
     </div>
-    <h1 class="article__title" itemprop="headline">{{ page.title }}</h1>
-  </header>
-
-  {% if page.featured_image %}
-  <div class="my-12 flex items-center justify-center">
-    <img
-      class="not-prose max-h-48"
-      src="{{ page.featured_image | prepend: site.baseurl }}"
-      alt="{% if page.featured_image_alt %}{{ page.featured_image_alt }}{% else %}{{ page.title }}{% endif %}"
-    />
   </div>
-  {% elsif page.youtube_embed %}
-  <div>
-    <iframe
-      class="aspect-[16/9] w-full rounded-md"
-      loading="lazy"
-      src="{{ page.youtube_embed }}"
-      title="YouTube video player"
-      frameborder="0"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowfullscreen
-    ></iframe>
-  </div>
-  {% endif %} {% if page.toc %}
-  <div class="article__container">
-    <section class="article__content">{{content}}</section>
+</div>
 
-    <section class="article__toc">{% toc %}</section>
-  </div>
-  {% else %}
-  <section class="article__content">{{content}}</section>
-  {% endif %}
+<main>
+  <article
+    class="page line-numbers"
+    itemscope
+    itemtype="https://schema.org/Article"
+  >
+    <div class="row post-body">
+      {% if page.toc %}
+      <aside class="row__label">
+        <nav class="toc" aria-label="On this page">
+          <p class="toc__title">On this page</p>
+          {% toc %}
+        </nav>
+      </aside>
+      {% else %}
+      <div class="row__label"></div>
+      {% endif %}
 
-  <section class="article__footer not-prose">
-    {% include page/tags.html %} {% include page/share.html %} {% include
-    page/read_more.html %}
-  </section>
-</article>
+      <div class="post-body__main">
+        {% if page.featured_image %}
+        <div class="post-body__featured">
+          <img
+            src="{{ page.featured_image | prepend: site.baseurl }}"
+            alt="{% if page.featured_image_alt %}{{ page.featured_image_alt }}{% else %}{{ page.title }}{% endif %}"
+          />
+        </div>
+        {% elsif page.youtube_embed %}
+        <iframe
+          class="post-body__video"
+          loading="lazy"
+          src="{{ page.youtube_embed }}"
+          title="YouTube video player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+        {% endif %}
+
+        <div class="prose" itemprop="articleBody">{{ content }}</div>
+
+        <footer class="post-body__footer">{% include page/share.html %}</footer>
+      </div>
+    </div>
+
+    {% include page/read_more.html %}
+  </article>
+</main>

@@ -1,75 +1,82 @@
 ---
 layout: default
 title: Contact Me
+tint: contact
 twitter:
   card: summary
 ---
 
-<header class="article__header">
-  <h1 class="article__title">{{ page.title }}</h1>
-  {% if site.contact_page_description %}
-  <p class="mt-6">{{ site.contact_page_description }}</p>
-  {% endif %}
-</header>
+<div class="page">
+  <header class="row page-head">
+    <div class="row__label"></div>
+    <div>
+      <h1 class="page-head__title">Say hello</h1>
+      {% if site.contact_page_description %}
+      <p class="lede">{{ site.contact_page_description }}</p>
+      {% endif %}
+    </div>
+  </header>
 
-<section>
-  <form
-    action="https://formspree.io/{{ site.formspree_id }}"
-    method="post"
-    id="contact-form"
-    class="grid grid-cols-1 gap-6"
-  >
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-      <div class="form__group">
-        <input
-          id="formspree-email"
-          type="text"
-          name="email"
-          placeholder="Your email address…"
-          required="required"
-          class="form__input"
-        />
-        <label for="formspree-email" class="form__label">Your Email</label>
+  <section class="row">
+    <div class="row__label"></div>
+    <form
+      action="https://formspree.io/{{ site.formspree_id }}"
+      method="post"
+      id="contact-form"
+      class="grid grid-cols-1 gap-6"
+    >
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div class="form__group">
+          <input
+            id="formspree-email"
+            type="text"
+            name="email"
+            placeholder="Your email address…"
+            required="required"
+            class="form__input"
+          />
+          <label for="formspree-email" class="form__label">Your Email</label>
+        </div>
+
+        <div class="form__group">
+          <input
+            id="formspree-name"
+            type="text"
+            name="name"
+            placeholder="Your name…"
+            required="required"
+            class="form__input"
+          />
+          <label for="formspree-name" class="form__label">Your Name</label>
+        </div>
       </div>
 
       <div class="form__group">
-        <input
-          id="formspree-name"
-          type="text"
-          name="name"
-          placeholder="Your name…"
+        <textarea
+          id="formspree-message"
+          name="message"
+          placeholder="Your message…"
           required="required"
           class="form__input"
-        />
-        <label for="formspree-name" class="form__label">Your Name</label>
+          rows="6"
+          data-controller="textarea-autogrow"
+        ></textarea>
+        <label for="formspree-message" class="form__label">Your Message</label>
       </div>
-    </div>
 
-    <div class="form__group">
-      <textarea
-        id="formspree-message"
-        name="message"
-        placeholder="Your message…"
-        required="required"
-        class="form__input"
-        rows="6"
-        data-controller="textarea-autogrow"
-      ></textarea>
-      <label for="formspree-message" class="form__label">Your Message</label>
-    </div>
+      <input type="hidden" name="_next" value="/thank-you" />
+      <input type="hidden" name="_subject" value="Contact form submission" />
+      <input
+        type="text"
+        name="_gotcha"
+        style="display: none"
+        class="contact-form__gotcha"
+        val=""
+      />
 
-    <input type="hidden" name="_next" value="/thank-you" />
-    <input type="hidden" name="_subject" value="Contact form submission" />
-    <input
-      type="text"
-      name="_gotcha"
-      style="display: none"
-      class="contact-form__gotcha"
-      val=""
-    />
-
-    <div class="form-item">
-      <input type="submit" value="Send Message" class="btn-lg btn-wide" />
-    </div>
-  </form>
-</section>
+      <div class="form-item">
+        <input type="submit" value="Send Message" class="button" />
+      </div>
+    </form>
+  </section>
+</div>

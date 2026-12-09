@@ -1,0 +1,382 @@
+# Open source projects Igor has had pull requests (GitHub) or merge requests
+# (GitLab) merged into, not counting his own projects or JetRockets.
+# `merged` is the number of his merged pull requests, `since` and `until` the
+# years the first and the latest were opened. bin/update-projects refreshes
+# those, `stars` and the date below from the GitHub and GitLab APIs.
+# `featured: true` shows it on the home page. Sorted by merged pull requests,
+# then stars.
+
+updated: 2026-12-07
+
+projects:
+  - name: "Kamal"
+    repo: basecamp/kamal
+    host: github
+    language: Ruby
+    merged: 19
+    stars: 14797
+    since: 2023
+    until: 2026
+    featured: true
+    description: "Deploy web apps anywhere, from bare metal to cloud VMs."
+
+  - name: "rodauth-oauth"
+    repo: os85/rodauth-oauth
+    host: gitlab
+    language: Ruby
+    merged: 14
+    stars: 18
+    since: 2023
+    until: 2026
+    featured: true
+    description: "An OAuth 2.0 and OpenID Connect provider plugin for Rodauth."
+
+  - name: "fastframe"
+    repo: crmne/fastframe
+    host: github
+    language: Rust
+    merged: 12
+    stars: 294
+    since: 2026
+    until: 2026
+    featured: true
+    description: "The shared foundation for native Rust apps built with egui."
+
+  - name: "Docker docs"
+    repo: docker/docs
+    host: github
+    language: Docs
+    merged: 9
+    stars: 4710
+    since: 2024
+    until: 2026
+    featured: true
+    description: "Docker's documentation."
+
+  - name: "dry-validation"
+    repo: dry-rb/dry-validation
+    host: github
+    language: Ruby
+    merged: 7
+    stars: 1421
+    since: 2019
+    until: 2019
+    featured: true
+    description: "Validation with type-safe schemas and rules."
+
+  - name: "Rails"
+    repo: rails/rails
+    host: github
+    language: Ruby
+    merged: 4
+    stars: 59211
+    since: 2024
+    until: 2025
+    featured: true
+    description: "Ruby on Rails."
+
+  - name: "dry-schema"
+    repo: dry-rb/dry-schema
+    host: github
+    language: Ruby
+    merged: 4
+    stars: 493
+    since: 2018
+    until: 2018
+    description: "Coercion and validation for data structures."
+
+  - name: "Chewy"
+    repo: toptal/chewy
+    host: github
+    language: Ruby
+    merged: 3
+    stars: 1899
+    since: 2014
+    until: 2014
+    description: "An Elasticsearch framework for Ruby."
+
+  - name: "ruby-asana"
+    repo: Asana/ruby-asana
+    host: github
+    language: Ruby
+    merged: 3
+    stars: 82
+    since: 2023
+    until: 2023
+    description: "The official Ruby client for the Asana API."
+
+  - name: "Kamal website"
+    repo: basecamp/kamal-site
+    host: github
+    language: Web
+    merged: 3
+    stars: 79
+    since: 2024
+    until: 2024
+    description: "kamal-deploy.org, the Kamal website."
+
+  - name: "Crystal"
+    repo: crystal-lang/crystal
+    host: github
+    language: Crystal
+    merged: 2
+    stars: 20538
+    since: 2019
+    until: 2019
+    featured: true
+    description: "The Crystal programming language."
+
+  - name: "Money"
+    repo: RubyMoney/money
+    host: github
+    language: Ruby
+    merged: 2
+    stars: 2883
+    since: 2024
+    until: 2024
+    description: "Money and currency conversion for Ruby."
+
+  - name: "Lucky"
+    repo: luckyframework/lucky
+    host: github
+    language: Crystal
+    merged: 2
+    stars: 2735
+    since: 2020
+    until: 2020
+    featured: true
+    description: "A full-featured Crystal web framework."
+
+  - name: "avram"
+    repo: luckyframework/avram
+    host: github
+    language: Crystal
+    merged: 2
+    stars: 183
+    since: 2020
+    until: 2020
+    description: "A Crystal database wrapper for Postgres."
+
+  - name: "role"
+    repo: kossnocorp/role
+    host: github
+    language: JavaScript
+    merged: 2
+    stars: 144
+    since: 2012
+    until: 2012
+    archived: true
+    description: "A jQuery plugin to find DOM elements by role."
+
+  - name: "pdf_tools"
+    repo: ldrner/pdf_tools
+    host: github
+    language: Ruby
+    merged: 2
+    stars: 1
+    since: 2023
+    until: 2023
+    description: "A Ruby wrapper for the PDF Tools command-line utilities."
+
+  - name: "Oh My Zsh"
+    repo: ohmyzsh/ohmyzsh
+    host: github
+    language: Shell
+    merged: 1
+    stars: 191204
+    since: 2025
+    until: 2025
+    description: "A framework for managing your zsh configuration."
+
+  - name: "Maybe"
+    repo: maybe-finance/maybe
+    host: github
+    language: Ruby
+    merged: 1
+    stars: 54167
+    since: 2024
+    until: 2024
+    archived: true
+    description: "A personal finance app built with Rails."
+
+  - name: "Homebrew Cask"
+    repo: Homebrew/homebrew-cask
+    host: github
+    language: Ruby
+    merged: 1
+    stars: 22336
+    since: 2026
+    until: 2026
+    description: "Casks for the Homebrew package manager."
+
+  - name: "History.js"
+    repo: browserstate/history.js
+    host: github
+    language: JavaScript
+    merged: 1
+    stars: 10635
+    since: 2013
+    until: 2013
+    description: "The HTML5 History API in every browser."
+
+  - name: "awesome-crystal"
+    repo: veelenga/awesome-crystal
+    host: github
+    language: Crystal
+    merged: 1
+    stars: 3575
+    since: 2019
+    until: 2019
+    description: "A list of Crystal libraries, tools and frameworks."
+
+  - name: "Shrine"
+    repo: shrinerb/shrine
+    host: github
+    language: Ruby
+    merged: 1
+    stars: 3278
+    since: 2018
+    until: 2018
+    description: "A file attachment toolkit for Ruby applications."
+
+  - name: "rodauth-rails"
+    repo: janko/rodauth-rails
+    host: github
+    language: Ruby
+    merged: 1
+    stars: 757
+    since: 2023
+    until: 2023
+    description: "Rails integration for the Rodauth authentication framework."
+
+  - name: "pg_party"
+    repo: rkrage/pg_party
+    host: github
+    language: Ruby
+    merged: 1
+    stars: 527
+    since: 2022
+    until: 2022
+    description: "PostgreSQL partitioning for ActiveRecord."
+
+  - name: "pgterm"
+    repo: pgrundev/pgterm
+    host: github
+    language: Rust
+    merged: 1
+    stars: 374
+    since: 2026
+    until: 2026
+    description: "A modern Postgres terminal."
+
+  - name: "dry-container"
+    repo: dry-rb/dry-container
+    host: github
+    language: Ruby
+    merged: 1
+    stars: 339
+    since: 2018
+    until: 2018
+    description: "A simple, configurable object container for Ruby."
+
+  - name: "Docker Captains"
+    repo: docker-captains/about
+    host: github
+    language: Docs
+    merged: 1
+    stars: 114
+    since: 2025
+    until: 2025
+    description: "Docker Captains and their projects."
+
+  - name: "dry-rb.org"
+    repo: dry-rb/dry-rb.org
+    host: github
+    language: Web
+    merged: 1
+    stars: 95
+    since: 2018
+    until: 2018
+    archived: true
+    description: "The dry-rb website."
+
+  - name: "carbon"
+    repo: luckyframework/carbon
+    host: github
+    language: Crystal
+    merged: 1
+    stars: 87
+    since: 2020
+    until: 2020
+    description: "An email library for Crystal."
+
+  - name: "habitat"
+    repo: luckyframework/habitat
+    host: github
+    language: Crystal
+    merged: 1
+    stars: 83
+    since: 2020
+    until: 2020
+    description: "Settings for Crystal projects."
+
+  - name: "rodauth-omniauth"
+    repo: janko/rodauth-omniauth
+    host: github
+    language: Ruby
+    merged: 1
+    stars: 66
+    since: 2025
+    until: 2025
+    description: "OmniAuth login and registration for Rodauth."
+
+  - name: "Shardbox catalog"
+    repo: shardbox/catalog
+    host: github
+    language: Crystal
+    merged: 1
+    stars: 33
+    since: 2020
+    until: 2020
+    description: "The shard catalog for shardbox.org."
+
+  - name: "role-rails"
+    repo: kossnocorp/role-rails
+    host: github
+    language: Ruby
+    merged: 1
+    stars: 17
+    since: 2012
+    until: 2012
+    archived: true
+    description: "Role, the jQuery plugin, for the Rails asset pipeline."
+
+  - name: "rspec.info"
+    repo: rspec/rspec.github.io
+    host: github
+    language: Web
+    merged: 1
+    stars: 16
+    since: 2024
+    until: 2024
+    description: "rspec.info, the RSpec website."
+
+  - name: "ueberauth_yandex"
+    repo: romul/ueberauth_yandex
+    host: github
+    language: Elixir
+    merged: 1
+    stars: 6
+    since: 2018
+    until: 2018
+    description: "Yandex sign-in for Ueberauth."
+
+  - name: "Hexlet logos"
+    repo: Hexlet/logos
+    host: github
+    language: Docs
+    merged: 1
+    stars: 1
+    since: 2021
+    until: 2021
+    description: "Hexlet's logos."

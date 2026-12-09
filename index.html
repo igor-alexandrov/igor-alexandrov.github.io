@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Home
+tint: home
 twitter:
   card: summary
 ---
@@ -8,114 +9,251 @@ twitter:
 {% comment %} Posts marked `hidden: true` stay off the home page unless they are
 featured. {% endcomment %} {% assign posts = site.posts | where_exp: "post",
 "post.hidden != true or post.featured == true" %} {% assign talks =
-site.data["public-speeches"] | sort: "date" | reverse %} {% assign latest_post =
-posts | first %} {% assign latest_talk = talks | first %}
+site.data["public-speeches"] | sort: "date" | reverse %} {% assign latest_talk =
+talks | first %} {% assign captain_post = site.posts | where: "slug",
+"docker-captain-of-the-year" | first %} {% assign contributions =
+site.data.contributions.projects %} {% assign featured_contributions =
+contributions | where: "featured", true %} {% assign merged = 0 %} {% for
+project in contributions %}{% assign merged = merged | plus: project.merged %}{%
+endfor %} {%- capture hue_jetrockets -%}{% include hue.html tint="jetrockets"
+%}{%- endcapture -%} {%- capture hue_tabletist -%}{% include hue.html
+tint="tabletist" %}{%- endcapture -%} {%- capture hue_captain -%}{% include
+hue.html of=captain_post %}{%- endcapture -%} {%- capture hue_writing -%}{%
+include hue.html tint="writing" %}{%- endcapture -%} {%- capture hue_talks -%}{%
+include hue.html tint="talks" %}{%- endcapture -%} {%- capture hue_opensource
+-%}{% include hue.html tint="opensource" %}{%- endcapture -%} {%- capture
+hue_contact -%}{% include hue.html tint="contact" %}{%- endcapture -%}
 
-<h1 class="home__title">
-  Hi, I’m Igor. I’ve been writing Ruby <em>since 2008</em>.
-</h1>
-
-<div class="home__intro">
-  <p>
-    I’m the co-founder and CTO of
-    <a href="https://jetrockets.com">JetRockets</a>, where we build Rails
-    applications for other people. I’m a Docker Captain, and in 2026 I was named
-    <a href="{{ '/blog/docker-captain-of-the-year' | relative_url }}"
-      >Docker Captain of the Year</a
-    >.
-  </p>
-  <p>
-    Lately I’ve been writing Rust too.
-    <a href="{{ '/tabletist/' | relative_url }}">Tabletist</a> is my native
-    database client for PostgreSQL, MySQL, SQLite and BigQuery.
-  </p>
-  <p>
-    I write here at <em>{{ site.title }}</em>, speak at conferences and meetups,
-    and contribute to Kamal.
-    <a href="{{ '/contact-me' | relative_url }}">Say hello.</a>
-  </p>
-</div>
-
-<section class="home__now" aria-labelledby="now">
-  <h2 id="now">Now · {{ site.time | date: "%B %Y" }}</h2>
-  <ul>
-    <li>
-      Latest article:
-      <a href="{{ latest_post.url | relative_url }}">{{ latest_post.title }}</a
-      >.
-    </li>
-    <li>
-      Latest talk:
-      <a
-        href="{{ latest_talk.url | default: '/public-speeches' | relative_url }}"
-        >{{ latest_talk.name }}</a
-      >, {{ latest_talk.event_name }}.
-    </li>
-    <li>Still sending pull requests to Kamal. 19 merged so far.</li>
-  </ul>
-</section>
-
-<section id="writing" class="home__section" aria-labelledby="writing-h">
-  <h2 id="writing-h">Writing</h2>
-  <p class="home__lede">
-    {{ posts.size }} articles on Ruby, Rails, Kamal and Docker.
-  </p>
-
-  {% assign years = posts | group_by_exp: "post", "post.date | date: '%Y'" %} {%
-  for year in years %}
-  <div>
-    <h3 class="home__year">{{ year.name }}</h3>
-    {% for post in year.items %}
-    <div class="home__post">
-      <time datetime="{{ post.date | date: '%Y-%m-%d' }}"
-        >{{ post.date | date: "%b %-d" }}</time
-      >
-      <span>
-        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        {%- if post.featured %}<span class="home__featured">Featured</span>{%
-        endif %}
-      </span>
+<div class="page">
+  <header class="row intro">
+    <div class="portrait intro__portrait">
+      <div class="frame">
+        <picture>
+          <source
+            srcset="{{ site.baseurl }}/assets/images/{{ site.author.webp }}"
+            type="image/webp"
+          />
+          <img
+            src="{{ site.baseurl }}/assets/images/{{ site.author.image }}"
+            alt="Igor Aleksandrov"
+          />
+        </picture>
+      </div>
     </div>
-    {% endfor %}
-  </div>
-  {% endfor %}
-</section>
 
-<section id="talks" class="home__section" aria-labelledby="talks-h">
-  <h2 id="talks-h">Talks</h2>
-  <p class="home__lede">
-    {{ talks.size }} talks, podcasts and interviews since {{ talks.last.date |
-    date: "%Y" }}. The recent ones:
-  </p>
-  <ul class="home__talks">
-    {%- for talk in talks limit: 5 -%} {%- if talk.url -%} {%- assign talk_url =
-    talk.url | relative_url -%} {%- elsif talk.youtube_embed -%} {%- assign
-    video_id = talk.youtube_embed | split: "/embed/" | last | split: "?" | first
-    -%} {%- capture talk_url %}https://www.youtube.com/watch?v={{ video_id }}{%
-    endcapture -%} {%- else -%} {%- assign talk_url = '/public-speeches' |
-    relative_url -%} {%- endif %}
-    <li><a href="{{ talk_url }}">{{ talk.name }}</a>, {{ talk.event_name }}</li>
-    {% endfor %}
-  </ul>
-  <p class="home__more">
-    <a href="{{ '/public-speeches' | relative_url }}">All of them →</a>
-  </p>
-</section>
+    <div class="intro__text">
+      <h1 class="intro__name">{{ site.author.name }}</h1>
+      <p class="intro__statement">
+        Writing Ruby since 2008. Co-founder and CTO of
+        <a
+          href="https://jetrockets.com"
+          data-to
+          style="--to: {{ hue_jetrockets }}"
+          >JetRockets</a
+        >, where we build Rails applications for other people.
+        <a
+          href="{{ captain_post.url | relative_url }}"
+          data-to
+          style="--to: {{ hue_captain }}"
+          >Docker Captain of the Year</a
+        >
+        2026. Lately writing Rust:
+        <a
+          href="{{ '/tabletist/' | relative_url }}"
+          data-to
+          style="--to: {{ hue_tabletist }}"
+          >Tabletist</a
+        >
+        is my native database client.
+      </p>
+      {% include social.html label="Igor on the web" %}
+    </div>
+  </header>
 
-<section id="made" class="home__section" aria-labelledby="made-h">
-  <h2 id="made-h">Things I’ve made</h2>
-  <dl class="home__projects">
-    {% for project in site.data.projects %}
-    <dt>
-      <a href="{{ project.url | relative_url }}">{{ project.name }}</a>
-      <span>{{ project.meta }}</span>
-    </dt>
-    <dd>{{ project.description }}</dd>
-    {% endfor %}
-  </dl>
-  <p class="home__upstream">
-    I also contribute to <a href="https://github.com/basecamp/kamal">Kamal</a>,
-    <a href="https://github.com/docker/docs">Docker docs</a> and
-    <a href="https://github.com/rails/rails">Rails</a>.
-  </p>
-</section>
+  <section class="row" aria-labelledby="writing">
+    <h2 class="row__label" id="writing">
+      <a
+        href="{{ '/archive' | relative_url }}"
+        data-to
+        style="--to: {{ hue_writing }}"
+        >Writing</a
+      >
+    </h2>
+    <div>
+      <ul class="list">
+        {% for post in posts limit: 5 %} {%- capture hue -%}{% include hue.html
+        of=post %}{%- endcapture %}
+        <li>
+          <span>
+            <a
+              href="{{ post.url | relative_url }}"
+              data-to
+              style="--to: {{ hue }}"
+              ><span
+                class="vt-title"
+                style="--vt: post-{{ post.slug | slugify }}"
+                >{{ post.title }}</span
+              ></a
+            >
+            {%- if post.featured %}<span class="badge">Featured</span>{% endif
+            %}
+          </span>
+          <span class="list__meta">
+            {%- if post.tags.first %}<span class="topic" style="--to: {{ hue }}"
+              >{{ post.tags.first }}</span
+            >{% endif %}
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}"
+              >{{ post.date | date: "%b %-d, %Y" }}</time
+            >
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="more">
+        <a
+          href="{{ '/archive' | relative_url }}"
+          data-to
+          style="--to: {{ hue_writing }}"
+          >All {{ posts.size }} articles →</a
+        >
+      </p>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="talks">
+    <h2 class="row__label" id="talks">
+      <a
+        href="{{ '/public-speeches' | relative_url }}"
+        data-to
+        style="--to: {{ hue_talks }}"
+        >Talks</a
+      >
+      <span class="row__note">The latest</span>
+    </h2>
+    <div class="latest-talk">
+      {%- if latest_talk.url -%} {%- assign talk_url = latest_talk.url |
+      relative_url -%} {%- else -%} {%- assign talk_url = '/public-speeches' |
+      relative_url -%} {%- endif %}
+      <p class="latest-talk__meta">
+        <span>{{ latest_talk.event_name }}</span>
+        {% if latest_talk.location %}<span>{{ latest_talk.location }}</span>{%
+        endif %}
+        <time datetime="{{ latest_talk.date | date: '%Y-%m-%d' }}"
+          >{{ latest_talk.date | date: "%B %-d, %Y" }}</time
+        >
+      </p>
+      <h3 class="talk__title">
+        <a href="{{ talk_url }}" data-to style="--to: {{ hue_talks }}"
+          >{{ latest_talk.name }}</a
+        >
+      </h3>
+      {% if latest_talk.youtube_embed %}
+      <iframe
+        class="talk__embed"
+        loading="lazy"
+        src="{{ latest_talk.youtube_embed }}"
+        title="{{ latest_talk.name }}"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+      {% endif %}
+      <p class="more">
+        <a
+          href="{{ '/public-speeches' | relative_url }}"
+          data-to
+          style="--to: {{ hue_talks }}"
+          >All {{ talks.size }} talks, podcasts and interviews →</a
+        >
+      </p>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="made">
+    <h2 class="row__label" id="made">Made</h2>
+    <div>
+      <div class="cards">
+        {% for project in site.data.projects %}
+        <a
+          class="card lift"
+          href="{{ project.url | relative_url }}"
+          data-to
+          style="--to: {{ project.hue }}"
+        >
+          <span
+            class="card__stage{% if project.image %} card__stage--image{% endif %}{% if project.archived %} card__stage--archived{% endif %}"
+            data-tint
+            data-tone="jewel"
+            style="--hue: {{ project.hue }}"
+          >
+            <span class="card__language"
+              >{{ project.language }}{% if project.archived %}<span
+                class="card__archived"
+                >Archived</span
+              >{% endif %}</span
+            >
+            {% if project.image %}
+            <span class="card__screen">
+              <img
+                src="{{ project.image | relative_url }}"
+                alt=""
+                loading="lazy"
+              />
+            </span>
+            {% endif %}
+            <span class="card__name">{{ project.name }}</span>
+            <span class="card__stars"
+              ><span aria-hidden="true">★</span> {{ project.stars }}<span
+                class="sr-only"
+              >
+                stars on GitHub</span
+              ></span
+            >
+          </span>
+          <span class="card__description">{{ project.description }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="contributed">
+    <h2 class="row__label" id="contributed">
+      <a
+        href="{{ '/open-source' | relative_url }}"
+        data-to
+        style="--to: {{ hue_opensource }}"
+        >Contributed to</a
+      >
+      <span class="row__note">{{ merged }} merged pull requests</span>
+    </h2>
+    <div>
+      <ul class="list">
+        {% for project in featured_contributions %} {% include contribution.html
+        project=project %} {% endfor %}
+      </ul>
+      <p class="more">
+        <a
+          href="{{ '/open-source' | relative_url }}"
+          data-to
+          style="--to: {{ hue_opensource }}"
+          >All {{ contributions.size }} projects →</a
+        >
+      </p>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="hello">
+    <h2 class="row__label" id="hello">Hello</h2>
+    <p class="lede">
+      Questions about Rails, Kamal or Docker, a talk for your conference, or
+      just a “hi”:
+      <a
+        href="{{ '/contact-me' | relative_url }}"
+        data-to
+        style="--to: {{ hue_contact }}"
+        >write to me</a
+      >.
+    </p>
+  </section>
+</div>

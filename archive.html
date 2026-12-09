@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Writing
+tint: writing
 twitter:
   card: summary
 ---
@@ -9,39 +10,66 @@ twitter:
 forloop.last %},{% endunless %}{% endfor %}{% endcapture %} {% assign
 sorted_tags = site_tags | split:',' | sort %}
 
-<header class="article__header">
-  <h1 class="article__title">{{ page.title }}</h1>
-  <p class="home__lede mt-4">
-    {{ site.posts.size }} articles, grouped by topic.
-  </p>
-  <nav class="tags" aria-label="Topics">
-    {% for tag in sorted_tags %}
-    <a
-      class="tags__item inline-flex min-h-11 items-center"
-      href="#{{ tag | cgi_escape }}"
-      >{{ tag }}</a
-    >
-    {% endfor %}
-  </nav>
-</header>
+<div class="page">
+  <header class="row page-head">
+    <div class="row__label"></div>
+    <div>
+      <h1 class="page-head__title">{{ page.title }}</h1>
+      <p class="lede">
+        {{ site.posts.size }} articles on Ruby, Rails, Kamal, Docker and,
+        lately, Rust. Every topic has its own color.
+      </p>
+      <nav class="tags tags--index" aria-label="Topics">
+        {% for tag in sorted_tags %} {%- capture hue -%}{% include hue.html
+        tag=tag %}{%- endcapture %}
+        <a
+          class="tag"
+          data-to
+          style="--to: {{ hue }}"
+          href="#{{ tag | cgi_escape }}"
+          >{{ tag }}</a
+        >
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
 
-{% for tag in sorted_tags %}
-<section aria-labelledby="{{ tag | cgi_escape }}">
-  <h2 class="archive__tag" id="{{ tag | cgi_escape }}">
-    <a href="#{{ tag | cgi_escape }}" aria-hidden="true" tabindex="-1">#</a>{{
-    tag }}
-  </h2>
-  <ul class="archive__list">
-    {% for post in site.tags[tag] %}
-    <li>
-      <a href="{{ post.url | relative_url }}" rel="bookmark"
-        >{{ post.title }}</a
-      >
-      <time datetime="{{ post.date | date: '%Y-%m-%d' }}"
-        >· {{ post.date | date: '%b %-d, %Y' }}</time
-      >
-    </li>
-    {% endfor %}
-  </ul>
-</section>
-{% endfor %}
+  {% for tag in sorted_tags %} {%- capture hue -%}{% include hue.html tag=tag
+  %}{%- endcapture %}
+  <section
+    class="row row--topic"
+    id="{{ tag | cgi_escape }}"
+    aria-labelledby="{{ tag | cgi_escape }}-h"
+  >
+    <h2
+      class="row__label topic-label"
+      id="{{ tag | cgi_escape }}-h"
+      style="--to: {{ hue }}"
+    >
+      <span class="topic">{{ tag }}</span>
+      <span class="row__note">{{ site.tags[tag].size }}</span>
+    </h2>
+    <ul class="list">
+      {% for post in site.tags[tag] %} {%- capture post_hue -%}{% include
+      hue.html of=post %}{%- endcapture %}
+      <li>
+        <a
+          href="{{ post.url | relative_url }}"
+          rel="bookmark"
+          data-to
+          style="--to: {{ post_hue }}"
+          ><span class="vt-title" style="--vt: post-{{ post.slug | slugify }}"
+            >{{ post.title }}</span
+          ></a
+        >
+        <span class="list__meta"
+          ><time datetime="{{ post.date | date: '%Y-%m-%d' }}"
+            >{{ post.date | date: '%b %-d, %Y' }}</time
+          ></span
+        >
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>

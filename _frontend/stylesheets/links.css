@@ -1,0 +1,9 @@
+/*
+ * A link's hover color, outside the cascade layers: in @layer base it lost
+ * to every component that sets a link's color (nav, lists, tags, footer),
+ * so only the wash showed. Its wash and the rest stay in tint.css.
+ */
+a[data-to]:is(:hover, :focus-visible) {
+  color: var(--to-ink);
+  text-decoration-color: var(--to-ink);
+}

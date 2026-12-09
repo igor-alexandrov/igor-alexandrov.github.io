@@ -1,0 +1,55 @@
+---
+layout: default
+title: Open source
+tint: opensource
+description: Open source projects Igor Aleksandrov has contributed to, from Kamal and Rails to Crystal and dry-rb.
+twitter:
+  card: summary
+---
+
+{% assign projects = site.data.contributions.projects %} {% assign merged = 0 %}
+{% for project in projects %}{% assign merged = merged | plus: project.merged
+%}{% endfor %} {% assign languages = projects | group_by: "language" | sort:
+"size" | reverse %}
+
+<div class="page">
+  <header class="row page-head">
+    <div class="row__label"></div>
+    <div>
+      <h1 class="page-head__title">Open source</h1>
+      <p class="lede">
+        Besides my own projects, I’ve had {{ merged }} pull requests merged into
+        {{ projects.size }} open source projects, from Kamal and Rails to
+        Crystal and dry-rb.
+      </p>
+      <p class="page-head__note">
+        Counted on GitHub and GitLab, {{ site.data.contributions.updated | date:
+        "%B %Y" }}.
+      </p>
+    </div>
+  </header>
+
+  {% for language in languages %} {%- capture hue -%}{% include hue.html
+  language=language.name %}{%- endcapture %}
+  <section
+    class="row row--topic"
+    id="{{ language.name | slugify }}"
+    aria-labelledby="{{ language.name | slugify }}-h"
+  >
+    <h2
+      class="row__label topic-label"
+      id="{{ language.name | slugify }}-h"
+      style="--to: {{ hue }}"
+    >
+      <span class="topic">{{ language.name }}</span>
+      <span class="row__note"
+        >{{ language.size }} project{% if language.size > 1 %}s{% endif %}</span
+      >
+    </h2>
+    <ul class="list">
+      {% for project in language.items %} {% include contribution.html
+      project=project %} {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>

@@ -1,0 +1,160 @@
+/* Index and reading pages: Writing, Talks, About, Contact. */
+.page-head {
+  padding: 4.5rem 0 3.5rem;
+
+  @media (max-width: 56em) {
+    padding: 3rem 0 2rem;
+
+    > .row__label:empty {
+      display: none;
+    }
+  }
+}
+
+.page-head__title {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+
+  + .lede {
+    margin-top: 1.25rem;
+  }
+}
+
+.tags--index {
+  margin-top: 2rem;
+}
+
+.page__portrait {
+  max-width: 11rem;
+  margin-right: 1rem;
+
+  @media (max-width: 56em) {
+    max-width: 8rem;
+  }
+}
+
+/* Writing: one row per topic, its name in its own color. */
+.row--topic {
+  padding: 2.25rem 0;
+
+  @media (min-width: 56em) {
+    > .row__label {
+      position: sticky;
+      top: 1.5rem;
+      align-self: start;
+    }
+  }
+}
+
+.topic-label .topic {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  white-space: normal;
+  color: var(--ink);
+
+  &::before {
+    width: 0.6rem;
+    height: 0.6rem;
+  }
+}
+
+/* Talks: when and where on the left, the talk itself on the right. */
+.talk__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--quiet);
+}
+
+.talk__event {
+  margin-top: 0.35rem;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.talk__title {
+  margin-bottom: 1.25rem;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.talk__media {
+  display: grid;
+  gap: 1rem;
+}
+
+.talk__embed {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--wash);
+
+  &[height] {
+    aspect-ratio: auto;
+  }
+}
+
+/* Contact form. */
+.form__group {
+  display: flex;
+  flex-direction: column-reverse;
+  width: 100%;
+}
+
+.form__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.form__input[required="required"] + .form__label::after {
+  content: "*";
+  padding-left: 0.25rem;
+  color: var(--accent);
+}
+
+.form__input {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background-color: var(--code-bg);
+  color: var(--ink);
+  font: inherit;
+  box-shadow: none;
+
+  &::placeholder {
+    color: var(--quiet);
+  }
+
+  &:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 25%, transparent);
+  }
+}
+
+.page-head__note {
+  margin-top: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  color: var(--quiet);
+}

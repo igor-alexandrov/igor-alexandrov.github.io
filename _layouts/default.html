@@ -1,9 +1,11 @@
+{%- capture page_hue -%}{% include hue.html of=page %}{%- endcapture -%}
 <!doctype html>
-<html lang="en">
+<html lang="en" data-tint style="--hue: {{ page_hue }}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="earlyhound-verification" content="eh-1VKmhyo5c4FT_6exJDIM9Q" />
+    <meta name="color-scheme" content="light dark" />
 
     {% seo %} {% if page.markdown_alternate_url %}
     <link
@@ -26,20 +28,14 @@
     {%vite_stylesheet_tag application %}
   </head>
 
-  <body>
-    <div class="wrapper">
-      {% include header.html %}
+  <body class="layout-{{ page.layout | default: 'default' }}">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-      <main
-        class="page-main{% unless page.layout == 'post' %} page-main-narrow{% endunless %}"
-      >
-        {{ content }}
-      </main>
+    {% if page.layout == 'post' %} {{ content }} {% else %}
+    <div class="page">{% include header.html %}</div>
 
-      {% include footer.html %}
-    </div>
-
-    {% if jekyll.environment == "production" %} {% include analytics.html %} {%
-    endif %}
+    <main id="main">{{ content }}</main>
+    {% endif %} {% include footer.html %} {% if jekyll.environment ==
+    "production" %} {% include analytics.html %} {% endif %}
   </body>
 </html>

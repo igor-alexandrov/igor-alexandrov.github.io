@@ -1,0 +1,65 @@
+/*
+ * Page transitions, with no JavaScript: cross-document view transitions.
+ * The name bar holds still, the old page lifts away and the new one rises
+ * in, and its color washes over the last one's. Two things travel between
+ * pages: the portrait (home's big one shrinks into the name bar) and a
+ * post's title, which grows from the link you clicked into the headline.
+ *
+ * A link's title is only named while the link has focus (a click focuses
+ * it too) or, when no link has focus, while it's hovered or pressed. So a
+ * page that lists a post twice (Writing lists it under every tag) never
+ * hands the browser two elements with one name, which cancels the
+ * transition. The name is on a span inside the link, so the link's hover
+ * wash stays behind instead of stretching over the masthead.
+ */
+@view-transition {
+  navigation: auto;
+}
+
+a:focus .vt-title,
+:root:not(:has(a:focus)) a:is(:hover, :active) .vt-title {
+  view-transition-name: var(--vt);
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root) {
+  animation: 0.2s ease-in both page-out;
+}
+
+::view-transition-new(root) {
+  animation: 0.45s 0.05s cubic-bezier(0.22, 1, 0.36, 1) both page-in;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  /* Hovers still change color, but nothing moves. */
+  a.lift:hover,
+  a.card .card__screen {
+    transform: none;
+  }
+
+  .portrait:hover::before {
+    transform: translate(5%, 4%);
+  }
+}

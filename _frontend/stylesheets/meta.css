@@ -1,7 +1,0 @@
-.meta {
-  @apply flex flex-wrap gap-x-2 font-inter text-sm text-muted;
-}
-
-.meta > * {
-  @apply after:content-['·'] last:after:content-[''] after:pl-2;
-}
