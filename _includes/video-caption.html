@@ -1,10 +1,15 @@
 <figure class="not-prose my-8 grid grid-cols-1 justify-items-center py-2">
   <video
     src="{{ include.videourl }}"
-    {% if include.poster %}poster="{{ include.poster }}"{% endif %}
+    poster="{{ include.poster }}"
     aria-label="{{ include.title }}"
     style="max-width: {{ include.width | default: '100%' }}"
-    autoplay muted loop playsinline controls preload="metadata"
+    autoplay
+    muted
+    loop
+    playsinline
+    controls
+    preload="metadata"
   ></video>
 
   {% if include.caption %}
