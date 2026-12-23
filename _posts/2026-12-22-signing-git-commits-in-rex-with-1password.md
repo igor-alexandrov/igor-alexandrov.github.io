@@ -13,6 +13,8 @@ hidden: false
 toc: true
 ---
 
+![A laptop with a keyhole icon connected to a workstation showing a verified Git commit.](/assets/images/posts/2026-12-22/remote-git-signing.webp)
+
 When I connected to my Linux workstation from my Mac using [Rex](https://www.superlogical.com/rex) and tried to sign a Git commit, 1Password asked me to approve it on the Linux workstation. Quite convenient if you are sitting in front of it. But then why would you connect to it remotely?
 
 In this post I will show you how I forwarded the 1Password SSH agent from my Mac to the workstation and made it available in Rex even after reconnecting.
