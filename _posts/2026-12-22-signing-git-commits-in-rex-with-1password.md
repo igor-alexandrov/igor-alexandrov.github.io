@@ -8,7 +8,7 @@ tags:
   - 1Password
   - Rex
   - Tailscale
-featured: false
+featured: true
 hidden: false
 toc: true
 ---
