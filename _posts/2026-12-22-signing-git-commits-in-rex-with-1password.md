@@ -8,10 +8,12 @@ tags:
   - 1Password
   - Rex
   - Tailscale
-featured: false
+featured: true
 hidden: false
 toc: true
 ---
+
+![A laptop with a keyhole icon connected to a workstation showing a verified Git commit.](/assets/images/posts/2026-12-22/remote-git-signing.webp)
 
 When I connected to my Linux workstation from my Mac using [Rex](https://www.superlogical.com/rex) and tried to sign a Git commit, 1Password asked me to approve it on the Linux workstation. Quite convenient if you are sitting in front of it. But then why would you connect to it remotely?
 
